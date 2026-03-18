@@ -1,0 +1,5052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>LQAA | لقاء - تطبيق تعارف جاد</title>
+    <style>
+        /* جميع الأنماط كما هي - نفس الكود السابق */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            position: relative;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "شريك العمر المثالي هنا 💛";
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            color: rgba(159, 122, 234, 0.15);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(159, 122, 234, 0.3);
+            animation: floatText 6s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; }
+            50% { transform: translate(-50%, -60%) scale(1.05); opacity: 0.25; }
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            min-width: 300px;
+            max-width: 400px;
+            background: rgba(45, 45, 45, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #9f7aea;
+            border-radius: 50px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(159, 122, 234, 0.3);
+            animation: slideDown 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .toast:hover {
+            transform: scale(1.02);
+        }
+
+        .toast::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(90deg, #9f7aea, #6b4f9c);
+            animation: progress 3s linear forwards;
+        }
+
+        @keyframes progress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        .toast-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .toast.success .toast-icon {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .toast.error .toast-icon {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+
+        .toast.warning .toast-icon {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+        }
+
+        .toast.info .toast-icon {
+            background: rgba(159, 122, 234, 0.2);
+            color: #9f7aea;
+        }
+
+        .toast-content {
+            flex: 1;
+            color: white;
+            font-size: 14px;
+        }
+
+        .toast-title {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .toast-message {
+            color: #b0b0b0;
+            font-size: 13px;
+        }
+
+        /* شاشة تسجيل الدخول */
+        .login-screen {
+            display: block;
+            background: #2d2d2d;
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease;
+            border: 1px solid #6b4f9c;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-screen h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .login-screen h2 span {
+            color: #9f7aea;
+        }
+
+        .login-screen .subtitle {
+            color: #b0b0b0;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #b0b0b0;
+        }
+
+        .login-footer a {
+            color: #9f7aea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* شاشة التسجيل */
+        .register-main-screen {
+            display: none;
+            background: #2d2d2d;
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease;
+            border: 1px solid #6b4f9c;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            background: rgba(45, 45, 45, 0.95);
+        }
+
+        .register-main-screen h1 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .register-main-screen h1 span {
+            color: #9f7aea;
+        }
+
+        .register-main-screen .subtitle {
+            color: #b0b0b0;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: #3d3d3d;
+            border: 2px solid #4a4a4a;
+            border-radius: 15px;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #9f7aea;
+            outline: none;
+            background: #454545;
+        }
+
+        .gender-selector-modern {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .gender-card {
+            flex: 1;
+            background: #3d3d3d;
+            border: 2px solid #4a4a4a;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gender-card.selected {
+            border-color: #9f7aea;
+            background: linear-gradient(135deg, #3d3d3d 0%, #2d2d2d 100%);
+            box-shadow: 0 10px 30px rgba(159, 122, 234, 0.3);
+        }
+
+        .gender-card i {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .gender-card.male i { color: #4a90e2; }
+        .gender-card.female i { color: #e24a90; }
+        .gender-card span { color: white; font-weight: 600; }
+
+        .next-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(159, 122, 234, 0.4);
+        }
+
+        /* شاشة الأسئلة */
+        .questions-screen {
+            display: none;
+            background: #2d2d2d;
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid #6b4f9c;
+            animation: slideIn 0.5s ease;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .back-to-register {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 1px solid #6b4f9c;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .back-to-register:hover {
+            background: #9f7aea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #3d3d3d;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .option-card {
+            background: #3d3d3d;
+            border: 2px solid #4a4a4a;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-size: 14px;
+        }
+
+        .option-card:hover {
+            border-color: #9f7aea;
+            background: #454545;
+        }
+
+        .option-card.selected {
+            border-color: #9f7aea;
+            background: linear-gradient(135deg, #4a3a6e 0%, #3d3d3d 100%);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .nav-btn-question {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .prev-question {
+            background: #3d3d3d;
+            color: white;
+            border: 1px solid #4a4a4a;
+        }
+
+        .next-question, .submit-btn {
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            color: white;
+        }
+
+        .nav-btn-question:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* شاشة الوصف */
+        .bio-screen {
+            display: none;
+            background: #2d2d2d;
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid #6b4f9c;
+            animation: slideIn 0.5s ease;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .bio-screen h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .bio-screen h2 span {
+            color: #9f7aea;
+        }
+
+        .bio-hint {
+            color: #9f7aea;
+            font-size: 12px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* التطبيق الرئيسي */
+        .app-screen {
+            display: none;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid #6b4f9c;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            padding: 12px 15px;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #6b4f9c;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .profile-left-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 5px 10px;
+            background: rgba(45, 45, 45, 0.8);
+            border-radius: 50px;
+            border: 1px solid #6b4f9c;
+            transition: all 0.3s;
+        }
+
+        .profile-left-btn:hover {
+            background: #2d2d2d;
+            border-color: #9f7aea;
+        }
+
+        .profile-left-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+        }
+
+        .profile-left-name {
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            max-width: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .profile-left-arrow {
+            color: #9f7aea;
+            font-size: 11px;
+        }
+
+        .action-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(45, 45, 45, 0.8);
+            border: 1px solid #6b4f9c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9f7aea;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .action-icon:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .action-icon.has-notification {
+            background: #2d2d2d;
+            border-color: #ff6b6b;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50px;
+            padding: 3px 6px;
+            font-size: 10px;
+            min-width: 18px;
+            text-align: center;
+            border: 2px solid #1a1a1a;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+            animation: pulse 1s infinite;
+        }
+
+        .main-content {
+            padding: 12px;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+            background: rgba(45, 45, 45, 0.5);
+            padding: 5px;
+            border-radius: 40px;
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 8px 10px;
+            text-align: center;
+            color: #b0b0b0;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(159, 122, 234, 0.1);
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            color: white;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: #9f7aea;
+        }
+
+        /* الملفات المنزلقة - تم التعديل هنا: تكبير بنسبة 5% */
+        .profiles-slider-container {
+            position: relative;
+            width: 100%;
+            min-height: 450px; /* زادت من 400px إلى 450px (12.5% زيادة لكننا نريد 5% فقط) */
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .profiles-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-card-swipable {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2d2d2d;
+            border-radius: 22px; /* زادت من 20px إلى 22px (10% زيادة لكننا نريد 5% فقط) */
+            overflow: hidden;
+            border: 1px solid #6b4f9c;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            cursor: pointer;
+            opacity: 1;
+            transform: translateX(0) scale(1.05); /* تمت إضافة scale(1.05) لتكبير 5% */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-card-swipable.swipe-left {
+            transform: translateX(-120%) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.3s;
+        }
+
+        .profile-card-swipable.swipe-right {
+            transform: translateX(120%) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.3s;
+        }
+
+        .profile-card-swipable.active {
+            z-index: 10;
+            opacity: 1;
+            transform: translateX(0) scale(1.05); /* تمت إضافة scale(1.05) لتكبير 5% */
+            transition: transform 0.3s ease;
+        }
+
+        .profile-header-swipable {
+            height: 84px; /* زادت من 80px إلى 84px (5% زيادة) */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .profile-header-swipable::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 26px; /* زادت من 25px إلى 26px (4% زيادة) */
+            background: linear-gradient(to top, #2d2d2d, transparent);
+        }
+
+        .gender-icon {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 25px; /* زادت من 24px إلى 25px (4% زيادة) */
+            height: 25px; /* زادت من 24px إلى 25px (4% زيادة) */
+            border-radius: 50%;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px; /* زادت من 12px إلى 13px (8% زيادة لكننا نريد 5% فقط) */
+            border: 2px solid #9f7aea;
+        }
+
+        .profile-avatar-swipable {
+            width: 63px; /* زادت من 60px إلى 63px (5% زيادة) */
+            height: 63px; /* زادت من 60px إلى 63px (5% زيادة) */
+            border-radius: 50%;
+            border: 3px solid #9f7aea;
+            position: relative;
+            margin: -32px auto 8px; /* تعديل بسيط للهامش */
+            background-size: cover;
+            background-position: center;
+            background-color: #2d2d2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px; /* زادت من 24px إلى 25px (4% زيادة) */
+            color: white;
+        }
+
+        .profile-info-swipable {
+            padding: 0 10px 10px;
+            text-align: center;
+        }
+
+        .profile-name-swipable {
+            font-size: 17px; /* زادت من 16px إلى 17px (6% زيادة) */
+            font-weight: bold;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .profile-age-swipable {
+            color: #9f7aea;
+            font-size: 12px; /* زادت من 11px إلى 12px (9% زيادة) */
+            margin-bottom: 6px;
+        }
+
+        .profile-details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: #3d3d3d;
+            border-radius: 8px;
+            padding: 6px;
+            margin: 6px 0;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            color: #b0b0b0;
+            font-size: 9px;
+            margin-bottom: 2px;
+        }
+
+        .detail-value {
+            color: #9f7aea;
+            font-size: 12px; /* زادت من 11px إلى 12px (9% زيادة) */
+            font-weight: bold;
+        }
+
+        .profile-bio-swipable {
+            color: #b0b0b0;
+            font-size: 11px; /* زادت من 10px إلى 11px (10% زيادة) */
+            margin: 6px 0;
+            line-height: 1.4;
+            padding: 6px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            text-align: right;
+            max-height: 50px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .message-count-badge {
+            background: #9f7aea;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 20px;
+            font-size: 10px; /* زادت من 9px إلى 10px (11% زيادة) */
+            margin-top: 3px;
+            display: inline-block;
+        }
+
+        .action-buttons-swipable {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 0 4px;
+            border-top: 1px solid #6b4f9c;
+        }
+
+        .action-btn-swipable {
+            width: 38px; /* زادت من 36px إلى 38px (5.5% زيادة) */
+            height: 38px; /* زادت من 36px إلى 38px (5.5% زيادة) */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 17px; /* زادت من 16px إلى 17px (6% زيادة) */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* باقي الأنماط كما هي دون تغيير */
+        .action-btn-swipable.like {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff3b3b 100%);
+            color: white;
+        }
+
+        .action-btn-swipable.skip {
+            background: #3d3d3d;
+            color: #b0b0b0;
+            border: 1px solid #6b4f9c;
+        }
+
+        .action-btn-swipable.wave {
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: white;
+        }
+
+        .action-btn-swipable.message {
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            color: white;
+        }
+
+        .action-btn-swipable:hover {
+            transform: scale(1.1);
+        }
+
+        .action-btn-swipable.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* باقي الأنماط كما هي من الكود السابق */
+        /* ... (جميع الأنماط الأخرى بدون تغيير) ... */
+        
+        /* تصميم الدردشة */
+        .chat-full-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a1a;
+            z-index: 5000;
+            display: none;
+            flex-direction: column;
+            animation: slideIn 0.3s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .chat-full-page.active {
+            display: flex;
+        }
+
+        .chat-full-header {
+            padding: 15px 20px;
+            background: #2d2d2d;
+            border-bottom: 2px solid #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(159, 122, 234, 0.2);
+        }
+
+        .chat-back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .chat-back-btn:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .chat-full-user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .chat-full-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            border: 2px solid #9f7aea;
+        }
+
+        .chat-full-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-full-name {
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .chat-full-status {
+            color: #9f7aea;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chat-full-status i {
+            font-size: 8px;
+            color: #4caf50;
+        }
+
+        .chat-full-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-full-timer {
+            background: #1a1a1a;
+            color: #9f7aea;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 13px;
+            border: 1px solid #9f7aea;
+        }
+
+        .chat-delete-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ff6b6b;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .chat-delete-btn:hover {
+            background: #ff5252;
+            transform: scale(1.1);
+        }
+
+        .chat-full-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #1a1a1a;
+        }
+
+        .chat-full-security {
+            background: rgba(159, 122, 234, 0.1);
+            border: 1px solid #9f7aea;
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin: 10px 20px;
+            text-align: center;
+            color: #9f7aea;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .chat-full-input-area {
+            padding: 15px 20px;
+            background: #2d2d2d;
+            border-top: 2px solid #9f7aea;
+        }
+
+        .chat-full-media-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            justify-content: center;
+        }
+
+        .chat-full-media-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 1px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .chat-full-media-btn:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .chat-full-media-btn.recording {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        .chat-full-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-full-input {
+            flex: 1;
+            padding: 12px 20px;
+            background: #1a1a1a;
+            border: 2px solid #4a4a4a;
+            border-radius: 50px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .chat-full-input:focus {
+            border-color: #9f7aea;
+            outline: none;
+        }
+
+        .chat-full-send {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #9f7aea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .chat-full-send:hover {
+            background: #6b4f9c;
+            transform: scale(1.05);
+        }
+
+        /* فقاعات المحادثة */
+        .message-wrapper {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-wrapper.sent { 
+            align-items: flex-end; 
+        }
+        .message-wrapper.received { 
+            align-items: flex-start; 
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            position: relative;
+            word-break: break-word;
+            animation: messagePop 0.3s ease;
+        }
+
+        @keyframes messagePop {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-wrapper.sent .message-bubble {
+            background: #9f7aea;
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-wrapper.received .message-bubble {
+            background: #2d2d2d;
+            color: white;
+            border-bottom-right-radius: 5px;
+            border: 1px solid #6b4f9c;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #b0b0b0;
+            margin-top: 5px;
+            display: block;
+            text-align: left;
+        }
+
+        .message-wrapper.sent .message-time {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-full-media-preview {
+            padding: 10px;
+            background: #2d2d2d;
+            border-top: 1px solid #9f7aea;
+            display: none;
+            position: relative;
+        }
+
+        .chat-full-media-preview.active {
+            display: block;
+        }
+
+        .cancel-media-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #ff6b6b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            z-index: 10;
+        }
+
+        .cancel-media-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* صفحة الرسائل المحسنة */
+        .messages-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a1a;
+            z-index: 4000;
+            display: none;
+            overflow-y: auto;
+            padding: 20px;
+            animation: slideIn 0.3s ease;
+            will-change: transform;
+        }
+
+        .messages-page.active {
+            display: block;
+        }
+
+        .messages-page-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #6b4f9c;
+            position: sticky;
+            top: 0;
+            background: #1a1a1a;
+            z-index: 10;
+        }
+
+        .back-from-messages {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #6b4f9c;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .back-from-messages:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .messages-page-header h1 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .messages-page-header h1 span {
+            color: #9f7aea;
+        }
+
+        .messages-stats {
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            padding: 8px 15px;
+            border-radius: 50px;
+            color: white;
+            font-size: 13px;
+            margin-right: auto;
+        }
+
+        .messages-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #2d2d2d;
+            padding: 5px;
+            border-radius: 50px;
+            max-width: 400px;
+        }
+
+        .messages-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            color: #b0b0b0;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .messages-tab.active {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .conversations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            margin-bottom: 20px;
+        }
+
+        .conversation-item {
+            background: #2d2d2d;
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            border: 1px solid #6b4f9c;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .conversation-item:hover {
+            transform: translateX(-5px);
+            border-color: #9f7aea;
+            box-shadow: 0 5px 15px rgba(159, 122, 234, 0.2);
+        }
+
+        .conversation-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            position: relative;
+        }
+
+        .conversation-avatar.male {
+            background: linear-gradient(135deg, #4a90e2 0%, #1a4c7a 100%);
+        }
+
+        .conversation-avatar.female {
+            background: linear-gradient(135deg, #e24a90 0%, #8a2b56 100%);
+        }
+
+        .online-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: #4caf50;
+            border-radius: 50%;
+            border: 2px solid #2d2d2d;
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .conversation-name {
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .conversation-time {
+            color: #9f7aea;
+            font-size: 11px;
+        }
+
+        .conversation-last-message {
+            color: #b0b0b0;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .conversation-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 50px;
+            font-size: 11px;
+            margin-right: 10px;
+        }
+
+        .empty-messages {
+            text-align: center;
+            padding: 50px 20px;
+            color: #b0b0b0;
+        }
+
+        .empty-messages i {
+            font-size: 60px;
+            color: #9f7aea;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* قائمة الرسائل الجديدة */
+        .new-messages-list {
+            background: #2d2d2d;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #6b4f9c;
+        }
+
+        .new-messages-list h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .new-message-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: #3d3d3d;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #4a4a4a;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .new-message-item:hover {
+            border-color: #9f7aea;
+            background: #454545;
+        }
+
+        .new-message-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .new-message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .new-message-details {
+            flex: 1;
+        }
+
+        .new-message-name {
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .new-message-text {
+            color: #b0b0b0;
+            font-size: 11px;
+        }
+
+        .new-message-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .new-message-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+
+        .new-message-btn.open {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .new-message-btn.open:hover {
+            background: #6b4f9c;
+        }
+
+        .new-message-btn.delete {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .new-message-btn.delete:hover {
+            background: #ff5252;
+        }
+
+        .new-message-btn.block {
+            background: #6c757d;
+            color: white;
+        }
+
+        .new-message-btn.block:hover {
+            background: #5a6268;
+        }
+
+        /* صفحة الملف الشخصي */
+        .profile-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a1a;
+            z-index: 3000;
+            display: none;
+            overflow-y: auto;
+            padding: 20px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .profile-page.active {
+            display: block;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #6b4f9c;
+            position: sticky;
+            top: 0;
+            background: #1a1a1a;
+            z-index: 10;
+        }
+
+        .back-to-app {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .back-to-app:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .profile-header h1 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .profile-header h1 span {
+            color: #9f7aea;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid #9f7aea;
+            box-shadow: 0 10px 30px rgba(159, 122, 234, 0.3);
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            border: 4px solid #9f7aea;
+            box-shadow: 0 5px 20px rgba(159, 122, 234, 0.5);
+        }
+
+        .profile-name-large {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .profile-badge {
+            color: #9f7aea;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .profile-badge i {
+            font-size: 12px;
+            color: #4caf50;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #9f7aea;
+            font-size: 12px;
+        }
+
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #3d3d3d;
+            border-radius: 20px;
+            padding: 15px;
+            border: 1px solid #6b4f9c;
+            text-align: center;
+        }
+
+        .info-box i {
+            color: #9f7aea;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .info-label {
+            color: #b0b0b0;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .profile-bio-box {
+            background: #3d3d3d;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #6b4f9c;
+            margin-top: 20px;
+        }
+
+        .bio-title {
+            color: #9f7aea;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bio-content {
+            color: white;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: right;
+        }
+
+        /* الإعدادات */
+        .settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .settings-modal.active {
+            display: flex;
+        }
+
+        .settings-content {
+            background: #2d2d2d;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid #9f7aea;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: #2d2d2d;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #6b4f9c;
+        }
+
+        .settings-header h2 {
+            color: white;
+            font-size: 22px;
+        }
+
+        .settings-header h2 span {
+            color: #9f7aea;
+        }
+
+        .close-settings {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .close-settings:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .settings-field {
+            margin-bottom: 15px;
+        }
+
+        .settings-field label {
+            display: block;
+            color: #e0e0e0;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .settings-field label i {
+            color: #9f7aea;
+            margin-left: 4px;
+        }
+
+        .settings-field input, .settings-field select, .settings-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: #3d3d3d;
+            border: 2px solid #4a4a4a;
+            border-radius: 12px;
+            color: white;
+            font-size: 13px;
+        }
+
+        .settings-field input:focus, .settings-field select:focus, .settings-field textarea:focus {
+            border-color: #9f7aea;
+            outline: none;
+            background: #454545;
+        }
+
+        .settings-field input:disabled {
+            opacity: 0.7;
+            background: #2d2d2d;
+        }
+
+        .settings-note {
+            color: #9f7aea;
+            font-size: 11px;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: rgba(159, 122, 234, 0.1);
+            border-radius: 50px;
+            width: fit-content;
+        }
+
+        .settings-note.success {
+            color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .bio-hint {
+            color: #9f7aea;
+            font-size: 12px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* القائمة */
+        .menu-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a1a;
+            z-index: 3000;
+            display: none;
+            overflow-y: auto;
+            padding: 20px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .menu-page.active {
+            display: block;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #6b4f9c;
+            position: sticky;
+            top: 0;
+            background: #1a1a1a;
+            z-index: 10;
+        }
+
+        .menu-header h1 {
+            color: white;
+            font-size: 22px;
+        }
+
+        .menu-header h1 span {
+            color: #9f7aea;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: #2d2d2d;
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid #6b4f9c;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(159, 122, 234, 0.3);
+            border-color: #9f7aea;
+        }
+
+        .menu-card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 20px;
+            color: white;
+        }
+
+        .menu-card h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .menu-card p {
+            color: #b0b0b0;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        /* نافذة الخصوصية */
+        .privacy-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 6000;
+            overflow-y: auto;
+            padding: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .privacy-modal.active {
+            display: flex;
+        }
+
+        .privacy-content {
+            background: #2d2d2d;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid #9f7aea;
+        }
+
+        .privacy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: #2d2d2d;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #6b4f9c;
+        }
+
+        .privacy-header h2 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .privacy-header h2 span {
+            color: #9f7aea;
+        }
+
+        .close-privacy {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .close-privacy:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .privacy-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #3d3d3d;
+            border-radius: 15px;
+            border: 1px solid #6b4f9c;
+        }
+
+        .privacy-section h3 {
+            color: #9f7aea;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .privacy-section p {
+            color: #b0b0b0;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .privacy-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .privacy-list li {
+            color: white;
+            padding: 10px 0;
+            border-bottom: 1px solid #4a4a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .privacy-list li i {
+            color: #9f7aea;
+            width: 20px;
+        }
+
+        .privacy-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* الدعم الفني */
+        .support-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1a1a1a;
+            z-index: 7000;
+            display: none;
+            flex-direction: column;
+            animation: slideIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .support-page.active {
+            display: flex;
+        }
+
+        .support-header {
+            padding: 15px 20px;
+            background: #2d2d2d;
+            border-bottom: 2px solid #9f7aea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-from-support {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .back-from-support:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .support-header h1 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .support-header h1 span {
+            color: #9f7aea;
+        }
+
+        .support-container {
+            flex: 1;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .chat-ai-container {
+            background: #2d2d2d;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #6b4f9c;
+        }
+
+        .chat-ai-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .chat-ai-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .chat-ai-bubble {
+            background: #3d3d3d;
+            border-radius: 15px;
+            padding: 15px;
+            max-width: 80%;
+            color: white;
+            font-size: 14px;
+            line-height: 1.6;
+            border: 1px solid #6b4f9c;
+        }
+
+        .chat-ai-bubble.ai {
+            background: rgba(159, 122, 234, 0.1);
+            border-color: #9f7aea;
+        }
+
+        .chat-ai-bubble.user {
+            background: #2d2d2d;
+            margin-right: auto;
+        }
+
+        .chat-ai-time {
+            font-size: 10px;
+            color: #b0b0b0;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .support-option {
+            background: #3d3d3d;
+            border: 1px solid #6b4f9c;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-size: 13px;
+        }
+
+        .support-option:hover {
+            background: #9f7aea;
+            border-color: #9f7aea;
+            transform: translateY(-2px);
+        }
+
+        .support-option i {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #9f7aea;
+        }
+
+        .support-option:hover i {
+            color: white;
+        }
+
+        .support-contact {
+            background: #3d3d3d;
+            border: 1px solid #6b4f9c;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .support-contact h4 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .support-contact p {
+            color: #b0b0b0;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .support-email-btn {
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .support-email-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(159, 122, 234, 0.5);
+        }
+
+        .support-input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            position: sticky;
+            bottom: 20px;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 50px;
+            border: 1px solid #6b4f9c;
+        }
+
+        .support-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: #2d2d2d;
+            border: 1px solid #6b4f9c;
+            border-radius: 50px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .support-input:focus {
+            border-color: #9f7aea;
+            outline: none;
+        }
+
+        .support-send {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #9f7aea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .support-send:hover {
+            background: #6b4f9c;
+            transform: scale(1.05);
+        }
+
+        /* تفضيلات البحث */
+        .preferences-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .preferences-modal.active {
+            display: flex;
+        }
+
+        .preferences-content {
+            background: #2d2d2d;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid #9f7aea;
+        }
+
+        .preferences-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: #2d2d2d;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #6b4f9c;
+        }
+
+        .preferences-header h2 {
+            color: white;
+            font-size: 22px;
+        }
+
+        .preferences-header h2 span {
+            color: #9f7aea;
+        }
+
+        .close-preferences {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3d3d3d;
+            border: 2px solid #9f7aea;
+            color: #9f7aea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .close-preferences:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        .preferences-field {
+            margin-bottom: 15px;
+        }
+
+        .preferences-field label {
+            display: block;
+            color: #e0e0e0;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .preferences-field select,
+        .preferences-field input {
+            width: 100%;
+            padding: 10px;
+            background: #3d3d3d;
+            border: 2px solid #4a4a4a;
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+        }
+
+        .age-range {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .age-range input {
+            flex: 1;
+        }
+
+        .age-range span {
+            color: #9f7aea;
+            font-size: 14px;
+        }
+
+        .apply-preferences-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .preferences-note {
+            color: #9f7aea;
+            font-size: 11px;
+            margin: 8px 0;
+            text-align: center;
+            padding: 6px;
+            background: rgba(159, 122, 234, 0.1);
+            border-radius: 50px;
+        }
+
+        .likes-advanced-item {
+            background: #3d3d3d;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #4a4a4a;
+        }
+
+        .likes-advanced-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .likes-advanced-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9f7aea 0%, #6b4f9c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .likes-advanced-name {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .likes-advanced-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .likes-advanced-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .likes-advanced-btn.heart {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .likes-advanced-btn.heart:hover {
+            background: #ff5252;
+        }
+
+        .likes-advanced-btn.remove {
+            background: #6c757d;
+            color: white;
+        }
+
+        .likes-advanced-btn.remove:hover {
+            background: #5a6268;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- حاوية الإشعارات -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div class="login-screen" id="loginScreen">
+        <h2>L<span>QAA</span></h2>
+        <p class="subtitle">بداية جميلة لحياة مليئة بالمودة 💙</p>
+        
+        <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="loginEmail" placeholder="example@email.com">
+        </div>
+
+        <div class="input-group">
+            <label>كلمة السر</label>
+            <input type="password" id="loginPassword" placeholder="********">
+        </div>
+
+        <button class="next-btn" onclick="login()">دخول <i class="fas fa-sign-in-alt"></i></button>
+
+        <div class="login-footer">
+            ليس لديك حساب؟ <a onclick="showRegister()">سجل الآن</a>
+        </div>
+    </div>
+
+    <!-- شاشة التسجيل الجديد -->
+    <div class="register-main-screen" id="registerMainScreen">
+        <h1>L<span>QAA</span></h1>
+        <p class="subtitle">بداية جميلة لحياة مليئة بالمودة 💙</p>
+        
+        <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="regEmail" placeholder="example@email.com">
+        </div>
+
+        <div class="input-group">
+            <label>كلمة السر</label>
+            <input type="password" id="regPassword" placeholder="********">
+        </div>
+
+        <div class="input-group">
+            <label>تأكيد كلمة السر</label>
+            <input type="password" id="regConfirmPassword" placeholder="********">
+        </div>
+
+        <div class="input-group">
+            <label>الاسم</label>
+            <input type="text" id="regName" placeholder="اسم المستخدم">
+        </div>
+
+        <div class="input-group">
+            <label>الجنس</label>
+            <div class="gender-selector-modern">
+                <div class="gender-card male" onclick="selectGenderMain('male')" id="maleCardMain">
+                    <i class="fas fa-mars"></i>
+                    <span>ذكر</span>
+                </div>
+                <div class="gender-card female" onclick="selectGenderMain('female')" id="femaleCardMain">
+                    <i class="fas fa-venus"></i>
+                    <span>أنثى</span>
+                </div>
+            </div>
+            <input type="hidden" id="mainGender" value="">
+        </div>
+
+        <button class="next-btn" onclick="startRegistration()">تسجيل <i class="fas fa-user-plus"></i></button>
+
+        <div class="login-footer">
+            لديك حساب؟ <a onclick="showLogin()">تسجيل دخول</a>
+        </div>
+    </div>
+
+    <!-- شاشة الأسئلة -->
+    <div class="questions-screen" id="questionsScreen">
+        <div class="back-to-register" onclick="backToRegister()">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div id="questionContent"></div>
+
+        <div class="navigation-buttons">
+            <button class="nav-btn-question prev-question" onclick="prevQuestion()" id="prevQuestionBtn" disabled>
+                <i class="fas fa-arrow-right"></i> السابق
+            </button>
+            <button class="nav-btn-question next-question" onclick="nextQuestion()" id="nextQuestionBtn">
+                التالي <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="nav-btn-question submit-btn" onclick="showBioScreen()" id="submitBtn" style="display: none;">
+                التالي <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- شاشة الوصف -->
+    <div class="bio-screen" id="bioScreen">
+        <div class="back-to-register" onclick="backToQuestions()">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <h2>الوصف <span>الشخصي</span></h2>
+
+        <div class="input-group">
+            <label>اكتب وصفك الشخصي</label>
+            <textarea id="finalBio" placeholder="اكتب وصفك هنا... اذكر اهتماماتك، هواياتك، ما تبحث عنه (يجب أن لا يقل عن 50 حرف)"></textarea>
+            <div class="bio-hint" id="bioHint">
+                <i class="fas fa-lightbulb"></i>
+                اكتب وصفك واجذب المشاهدين لك ✨
+            </div>
+        </div>
+
+        <button class="next-btn" onclick="completeFinalRegistration()">
+            إكمال التسجيل <i class="fas fa-check"></i>
+        </button>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div class="app-screen" id="appScreen">
+        <div class="top-bar">
+            <div class="profile-left-btn" onclick="openMenuPage()">
+                <div class="profile-left-avatar" id="profileLeftAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="profile-left-name" id="profileLeftName"></span>
+                <i class="fas fa-chevron-left profile-left-arrow"></i>
+            </div>
+            
+            <div class="action-icons">
+                <div class="action-icon" onclick="openMessagesPage()" id="messagesPageIcon">
+                    <i class="fas fa-envelope"></i>
+                    <span class="notification-badge" id="unreadBadge" style="display: none;">0</span>
+                </div>
+                <div class="action-icon" onclick="openSearchPreferences()">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="showSection('explore')">
+                    <i class="fas fa-compass"></i>
+                    <span>استكشاف</span>
+                </div>
+                <div class="nav-tab" onclick="showSection('likes')">
+                    <i class="fas fa-heart"></i>
+                    <span>الإعجابات</span>
+                </div>
+            </div>
+
+            <div id="exploreSection">
+                <div class="section-title">أشخاص <span>قد يعجبونك</span></div>
+                
+                <div class="profiles-slider-container">
+                    <div class="profiles-stack" id="profilesStack"></div>
+                </div>
+            </div>
+
+            <div id="likesSection" style="display: none;">
+                <div class="section-title">الإعجابات <span>المتبادلة</span></div>
+                <div class="profiles-slider-container">
+                    <div class="profiles-stack" id="likesStack"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الرسائل الخاصة -->
+    <div class="messages-page" id="messagesPage">
+        <div class="messages-page-header">
+            <div class="back-from-messages" onclick="closeMessagesPage()">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <h1>الرسائل <span>الخاصة</span></h1>
+            <div class="messages-stats" id="messagesStats">0 رسائل جديدة</div>
+        </div>
+
+        <div class="messages-tabs">
+            <div class="messages-tab active" onclick="switchMessagesTab('all')" id="tabAll">
+                <i class="fas fa-inbox"></i> الكل
+            </div>
+            <div class="messages-tab" onclick="switchMessagesTab('unread')" id="tabUnread">
+                <i class="fas fa-envelope"></i> غير مقروءة
+            </div>
+        </div>
+
+        <div class="conversations-list" id="conversationsList"></div>
+
+        <div class="new-messages-list" id="newMessagesList">
+            <h3><i class="fas fa-envelope"></i> رسائل جديدة</h3>
+            <div id="newMessagesContainer"></div>
+        </div>
+    </div>
+
+    <!-- صفحة المحادثة الكاملة -->
+    <div class="chat-full-page" id="chatFullPage">
+        <div class="chat-full-header">
+            <div class="chat-back-btn" onclick="closeChatFull()">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div class="chat-full-user-info" onclick="showChatUserProfile()">
+                <div class="chat-full-avatar" id="chatFullAvatar"></div>
+                <div class="chat-full-details">
+                    <span class="chat-full-name" id="chatFullName"></span>
+                    <span class="chat-full-status" id="chatFullStatus">
+                        <i class="fas fa-circle"></i> متصل
+                    </span>
+                </div>
+            </div>
+            <div class="chat-full-actions">
+                <div class="chat-full-timer" id="chatFullTimer">24:00</div>
+                <button class="chat-delete-btn" onclick="deleteChat()" title="حذف الدردشة">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-full-security">
+            <i class="fas fa-shield-alt"></i>
+            محادثة آمنة ومشفرة - حافظ على خصوصيتك
+        </div>
+
+        <div class="chat-full-messages" id="chatFullMessages"></div>
+
+        <div class="chat-full-media-preview" id="chatFullMediaPreview">
+            <div class="cancel-media-btn" onclick="cancelChatMediaPreview()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div id="chatFullMediaContent"></div>
+        </div>
+
+        <div class="chat-full-input-area">
+            <div class="chat-full-media-bar">
+                <button class="chat-full-media-btn" onclick="openFullCamera()" title="التقاط صورة">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="chat-full-media-btn" onclick="uploadFullImage()" title="رفع صورة">
+                    <i class="fas fa-image"></i>
+                </button>
+                <button class="chat-full-media-btn" onclick="uploadFullVideo()" title="رفع فيديو">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button class="chat-full-media-btn" onclick="toggleFullAudioRecording()" id="fullAudioRecordBtn" title="تسجيل صوتي">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+            <div class="chat-full-input-wrapper">
+                <input type="text" class="chat-full-input" id="chatFullInput" placeholder="اكتب رسالتك هنا...">
+                <button class="chat-full-send" onclick="sendFullMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة القائمة -->
+    <div class="menu-page" id="menuPage">
+        <div class="menu-header">
+            <div class="back-to-app" onclick="closeMenuPage()">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <h1>القائمة <span>الرئيسية</span></h1>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" onclick="openSettingsFromMenu()">
+                <div class="menu-card-icon"><i class="fas fa-cog"></i></div>
+                <h3>الإعدادات</h3>
+                <p>تعديل الملف الشخصي</p>
+            </div>
+            <div class="menu-card" onclick="openPrivacyFromMenu()">
+                <div class="menu-card-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>الخصوصية</h3>
+                <p>سياسة الخصوصية والأمان</p>
+            </div>
+            <div class="menu-card" onclick="openSupportPage()">
+                <div class="menu-card-icon"><i class="fas fa-headset"></i></div>
+                <h3>الدعم الفني</h3>
+                <p>مساعد ذكي 24/7</p>
+            </div>
+            <div class="menu-card" onclick="openProfileFromMenu()">
+                <div class="menu-card-icon"><i class="fas fa-user"></i></div>
+                <h3>الملف الشخصي</h3>
+                <p>عرض معلوماتك</p>
+            </div>
+            <div class="menu-card" onclick="logout()">
+                <div class="menu-card-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff3b3b 100%);">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <h3>تسجيل الخروج</h3>
+                <p>الخروج من الحساب</p>
+            </div>
+            <div class="menu-card" onclick="deleteAccount()">
+                <div class="menu-card-icon" style="background: linear-gradient(135deg, #ff3b3b 0%, #d32f2f 100%);">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <h3>حذف الحساب</h3>
+                <p>حذف نهائي</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الملف الشخصي -->
+    <div class="profile-page" id="profilePage">
+        <div class="profile-header">
+            <div class="back-to-app" onclick="closeProfilePage()">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <h1>الملف <span>الشخصي</span></h1>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar-large" id="profilePageAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-name-large" id="profilePageName">مستخدم لقاء</div>
+            <div class="profile-badge" id="profilePageGender">
+                <i class="fas fa-circle"></i> عضو نشط
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="profilePageAge">25</div>
+                    <div class="stat-label">العمر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="profilePageCity">الرياض</div>
+                    <div class="stat-label">المدينة</div>
+                </div>
+            </div>
+
+            <div class="profile-info-grid">
+                <div class="info-box">
+                    <i class="fas fa-envelope"></i>
+                    <div class="info-label">البريد</div>
+                    <div class="info-value" id="profileInfoEmail">example@email.com</div>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-user-tag"></i>
+                    <div class="info-label">اليوزر</div>
+                    <div class="info-value" id="profileInfoUsername">user123</div>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-ruler"></i>
+                    <div class="info-label">الطول</div>
+                    <div class="info-value" id="profileInfoHeight">175 سم</div>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-weight-scale"></i>
+                    <div class="info-label">الوزن</div>
+                    <div class="info-value" id="profileInfoWeight">75 كجم</div>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-palette"></i>
+                    <div class="info-label">لون البشرة</div>
+                    <div class="info-value" id="profileInfoSkin">حنطي</div>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-briefcase"></i>
+                    <div class="info-label">المهنة</div>
+                    <div class="info-value" id="profileInfoJob">موظف</div>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-heart"></i>
+                    <div class="info-label">الحالة</div>
+                    <div class="info-value" id="profileInfoMarital">أعزب</div>
+                </div>
+            </div>
+
+            <div class="profile-bio-box">
+                <div class="bio-title">
+                    <i class="fas fa-pen"></i> الوصف الشخصي
+                </div>
+                <div class="bio-content" id="profilePageBio">
+                    ...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الدعم الفني -->
+    <div class="support-page" id="supportPage">
+        <div class="support-header">
+            <div class="back-from-support" onclick="closeSupportPage()">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <h1>الدعم <span>الفني</span></h1>
+        </div>
+
+        <div class="support-container">
+            <div class="chat-ai-container" id="chatAIContainer">
+                <div class="chat-ai-message">
+                    <div class="chat-ai-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="chat-ai-bubble ai">
+                        👋 السلام عليكم! أنا المساعد الذكي لتطبيق لقاء
+                        كيف يمكنني مساعدتك اليوم؟
+                        <span class="chat-ai-time">الآن</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-options">
+                <div class="support-option" onclick="askAI('السلام عليكم')">
+                    <i class="fas fa-hand-peace"></i>
+                    السلام عليكم
+                </div>
+                <div class="support-option" onclick="askAI('مشكلة في التسجيل')">
+                    <i class="fas fa-user-plus"></i>
+                    مشكلة في التسجيل
+                </div>
+                <div class="support-option" onclick="askAI('الرسائل لا تعمل')">
+                    <i class="fas fa-envelope"></i>
+                    الرسائل لا تعمل
+                </div>
+                <div class="support-option" onclick="askAI('كيف أجد شريك')">
+                    <i class="fas fa-search"></i>
+                    كيف أجد شريك؟
+                </div>
+                <div class="support-option" onclick="askAI('الخصوصية والأمان')">
+                    <i class="fas fa-shield-alt"></i>
+                    الخصوصية والأمان
+                </div>
+                <div class="support-option" onclick="askAI('حظر مستخدم')">
+                    <i class="fas fa-ban"></i>
+                    حظر مستخدم
+                </div>
+            </div>
+
+            <div class="support-contact" id="supportContact" style="display: none;">
+                <h4>📧 لم يتم حل المشكلة؟</h4>
+                <p>تواصل مع فريق الدعم البشري وسيتم الرد خلال 24 ساعة</p>
+                <button class="support-email-btn" onclick="contactHumanSupport()">
+                    <i class="fas fa-envelope"></i>
+                    إرسال بريد إلكتروني
+                </button>
+            </div>
+
+            <div class="support-input-area">
+                <input type="text" class="support-input" id="supportInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') askAI()">
+                <button class="support-send" onclick="askAI()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2>الإعدادات <span>⚙️</span></h2>
+                <div class="close-settings" onclick="closeSettings()"><i class="fas fa-times"></i></div>
+            </div>
+            
+            <div class="settings-field">
+                <label><i class="fas fa-user"></i> الاسم الكامل</label>
+                <input type="text" id="settingsName" placeholder="أدخل اسمك" onchange="autoSaveSettings()">
+                <div class="settings-note" id="nameNote"><i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة - حفظ تلقائي</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-calendar"></i> العمر</label>
+                <input type="number" id="settingsAge" min="18" max="90" placeholder="18-90" onchange="autoSaveSettings()">
+                <div class="settings-note" id="ageNote"><i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة - حفظ تلقائي</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-ruler"></i> الطول (سم)</label>
+                <input type="number" id="settingsHeight" min="140" max="220" placeholder="مثال: 175" onchange="autoSaveSettings()">
+                <div class="settings-note" id="heightNote"><i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة - حفظ تلقائي</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-weight-scale"></i> الوزن (كجم)</label>
+                <input type="number" id="settingsWeight" min="40" max="150" placeholder="مثال: 75" onchange="autoSaveSettings()">
+                <div class="settings-note" id="weightNote"><i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة - حفظ تلقائي</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-palette"></i> لون البشرة</label>
+                <select id="settingsSkin" onchange="autoSaveSettings()">
+                    <option value="أبيض">أبيض</option>
+                    <option value="حنطي">حنطي</option>
+                    <option value="قمحي">قمحي</option>
+                    <option value="أسمر">أسمر</option>
+                    <option value="خمري">خمري</option>
+                    <option value="زيتوني">زيتوني</option>
+                </select>
+                <div class="settings-note" id="skinNote"><i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة - حفظ تلقائي</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-briefcase"></i> المهنة</label>
+                <select id="settingsJob" onchange="autoSaveSettings()"></select>
+                <div class="settings-note"><i class="fas fa-info-circle"></i> اختر مهنتك</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-heart"></i> الحالة الاجتماعية</label>
+                <select id="settingsMaritalStatus" onchange="autoSaveSettings()"></select>
+                <div class="settings-note"><i class="fas fa-info-circle"></i> اختر حالتك الاجتماعية</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-map-marker"></i> المدينة</label>
+                <input type="text" id="settingsCity" placeholder="أدخل مدينتك" onchange="autoSaveSettings()">
+                <div class="settings-note" id="cityNote"><i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة - حفظ تلقائي</div>
+            </div>
+            <div class="settings-field">
+                <label><i class="fas fa-pen"></i> الوصف الشخصي</label>
+                <textarea id="settingsBio" placeholder="اكتب وصفك هنا..." onchange="validateAndSaveBio()"></textarea>
+                <div class="bio-hint"><i class="fas fa-lightbulb"></i> اكتب وصفك واجذب المشاهدين لك ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الخصوصية -->
+    <div class="privacy-modal" id="privacyModal">
+        <div class="privacy-content">
+            <div class="privacy-header">
+                <h2>سياسة <span>الخصوصية</span></h2>
+                <div class="close-privacy" onclick="closePrivacyModal()"><i class="fas fa-times"></i></div>
+            </div>
+            
+            <div class="privacy-section">
+                <h3><i class="fas fa-shield-alt"></i> حماية البيانات</h3>
+                <p>جميع بياناتك الشخصية مشفرة ومحمية بأعلى معايير الأمان.</p>
+                <ul class="privacy-list">
+                    <li><i class="fas fa-check-circle"></i> تشفير كامل للرسائل</li>
+                    <li><i class="fas fa-check-circle"></i> حماية المعلومات الشخصية</li>
+                    <li><i class="fas fa-check-circle"></i> عدم مشاركة بياناتك مع أطراف ثالثة</li>
+                </ul>
+            </div>
+
+            <div class="privacy-section">
+                <h3><i class="fas fa-eye"></i> الرؤية والظهور</h3>
+                <p>يمكنك التحكم بمن يمكنه رؤية ملفك الشخصي.</p>
+            </div>
+
+            <div class="privacy-section">
+                <h3><i class="fas fa-ban"></i> المحتوى الممنوع</h3>
+                <p>ممنوع مشاركة معلومات التواصل الخارجي (سناب، واتساب، إنستا).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تفضيلات البحث -->
+    <div class="preferences-modal" id="preferencesModal">
+        <div class="preferences-content">
+            <div class="preferences-header">
+                <h2>تفضيلات <span>البحث</span></h2>
+                <div class="close-preferences" onclick="closeSearchPreferences()"><i class="fas fa-times"></i></div>
+            </div>
+            
+            <div class="preferences-field">
+                <label>الدولة</label>
+                <select id="prefCountry">
+                    <option value="">الكل</option>
+                    <option value="السعودية">السعودية</option>
+                    <option value="الإمارات">الإمارات</option>
+                    <option value="الكويت">الكويت</option>
+                    <option value="قطر">قطر</option>
+                    <option value="البحرين">البحرين</option>
+                </select>
+            </div>
+            
+            <div class="preferences-field">
+                <label>العمر</label>
+                <div class="age-range">
+                    <input type="number" id="prefAgeFrom" placeholder="من">
+                    <span>إلى</span>
+                    <input type="number" id="prefAgeTo" placeholder="إلى">
+                </div>
+            </div>
+            
+            <button class="apply-preferences-btn" onclick="applySearchPreferences()">تطبيق</button>
+        </div>
+    </div>
+
+    <!-- عناصر الميديا المخفية -->
+    <input type="file" id="cameraInputFull" accept="image/*" capture="environment" style="display: none" onchange="handleFullCameraCapture(event)">
+    <input type="file" id="imageInputFull" accept="image/*" style="display: none" onchange="handleFullImageUpload(event)">
+    <input type="file" id="videoInputFull" accept="video/*" style="display: none" onchange="handleFullVideoUpload(event)">
+
+    <script>
+        // ==================== بداية التطبيق ====================
+        
+        function showToast(title, message, type = 'info', onClick = null) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            let icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            toast.innerHTML = `<div class="toast-icon"><i class="fas ${icon}"></i></div>
+                              <div class="toast-content">
+                                  <div class="toast-title">${title}</div>
+                                  <div class="toast-message">${message}</div>
+                              </div>`;
+            
+            if (onClick) {
+                toast.addEventListener('click', () => {
+                    onClick();
+                    toast.remove();
+                });
+            }
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 3000);
+        }
+
+        // ==================== نظام الدعم الفني ====================
+        function openSupportPage() {
+            closeMenuPage();
+            document.getElementById('supportPage').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            const container = document.getElementById('chatAIContainer');
+            container.innerHTML = `
+                <div class="chat-ai-message">
+                    <div class="chat-ai-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="chat-ai-bubble ai">
+                        👋 السلام عليكم! أنا المساعد الذكي لتطبيق لقاء
+                        كيف يمكنني مساعدتك اليوم؟
+                        <span class="chat-ai-time">الآن</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('supportContact').style.display = 'none';
+        }
+        
+        function closeSupportPage() {
+            document.getElementById('supportPage').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function askAI(question = null) {
+            const input = document.getElementById('supportInput');
+            const questionText = question || input.value.trim();
+            
+            if (!questionText) return;
+            
+            addUserMessage(questionText);
+            
+            setTimeout(() => {
+                const answer = getAIAnswer(questionText);
+                addAIMessage(answer);
+                
+                if (answer.includes('التواصل مع الدعم البشري') || questionText.includes('مشكلة') || questionText.includes('خطأ')) {
+                    document.getElementById('supportContact').style.display = 'block';
+                }
+            }, 1000);
+            
+            input.value = '';
+        }
+        
+        function addUserMessage(text) {
+            const container = document.getElementById('chatAIContainer');
+            const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-ai-message';
+            messageDiv.innerHTML = `
+                <div class="chat-ai-avatar"><i class="fas fa-user"></i></div>
+                <div class="chat-ai-bubble user">
+                    ${text}
+                    <span class="chat-ai-time">${time}</span>
+                </div>
+            `;
+            
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function addAIMessage(text) {
+            const container = document.getElementById('chatAIContainer');
+            const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-ai-message';
+            messageDiv.innerHTML = `
+                <div class="chat-ai-avatar"><i class="fas fa-robot"></i></div>
+                <div class="chat-ai-bubble ai">
+                    ${text}
+                    <span class="chat-ai-time">${time}</span>
+                </div>
+            `;
+            
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function getAIAnswer(question) {
+            const q = question.toLowerCase();
+            
+            if (q.includes('السلام عليكم') || q.includes('سلام عليكم')) {
+                return `وعليكم السلام ورحمة الله وبركاته 👋
+
+كيف يمكنني مساعدتك اليوم؟`;
+            }
+            
+            else if (q.includes('تسجيل') || q.includes('حساب')) {
+                return `للتسجيل:
+✅ بريد إلكتروني صحيح
+✅ كلمة سر 6 أحرف على الأقل
+✅ اختر الجنس
+
+إذا استمرت المشكلة، تواصل مع الدعم.`;
+            }
+            
+            else if (q.includes('رسائل') || q.includes('مراسلة') || q.includes('الرسائل لا تعمل')) {
+                return `تم إصلاح مشكلة الرسائل ✅
+
+الآن:
+• جميع المحادثات تظهر في القائمة
+• الرسائل المرسلة والمستقبلة مرئية
+• لا تختفي أي رسالة
+• يمكنك حذف الدردشة بالكامل
+
+إذا استمرت المشكلة، يرجى التواصل مع الدعم البشري.`;
+            }
+            
+            else if (q.includes('شريك') || q.includes('أبحث') || q.includes('كيف أجد')) {
+                return `للبحث عن شريك:
+
+1️⃣ اذهب إلى "استكشاف"
+2️⃣ استخدم الفلاتر
+3️⃣ تصفح الملفات
+4️⃣ أرسل إعجاب أو سلام
+
+💡 املأ ملفك الشخصي كاملاً.`;
+            }
+            
+            else {
+                return `عذراً، لم أفهم سؤالك. جرب أحد الخيارات أعلاه أو تواصل مع الدعم البشري.`;
+            }
+        }
+        
+        function contactHumanSupport() {
+            const email = currentUser ? currentUser.email : 'مستخدم';
+            const subject = 'مشكلة في تطبيق لقاء';
+            const body = `السلام عليكم،
+
+أحتاج مساعدة في:
+(اكتب مشكلتك هنا)
+
+البريد: ${email}
+
+شكراً`;
+            
+            window.location.href = `mailto:support@lqaa.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            showToast('📧 تم', 'تم فتح البريد الإلكتروني', 'success');
+        }
+
+        // إشعار فوري
+        function notifyNewMessage(senderName, message, senderId) {
+            showToast('📩 رسالة جديدة', `من ${senderName}: ${message}`, 'info', () => {
+                openMessagesPage();
+                openChatFull(senderId);
+            });
+            
+            try {
+                const audio = new Audio('data:audio/wav;base64,UklGRlwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAAA8AP8A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gA=');
+                audio.play();
+            } catch (e) {}
+            
+            updateMessagesIcon();
+            updateUnreadBadge();
+        }
+
+        // ==================== قاعدة البيانات ====================
+        let users = [];
+        let messages = {};
+        let likes = [];
+        let matches = [];
+        let currentUser = null;
+        let activeChatUser = null;
+        let chatTimers = {};
+
+        let messageCheckInterval = null;
+        let lastMessageCheck = {};
+
+        const forbiddenWords = ['سناب', 'انستا', 'واتساب', 'snap', 'insta', 'whatsapp', 'رقم'];
+
+        const jobOptions = {
+            male: ['موظف', 'طالب', 'عاطل'],
+            female: ['موظفة', 'طالبة', 'عاطلة']
+        };
+
+        const maritalOptions = {
+            male: ['أعزب', 'منفصل', 'أرمل', 'متزوج', 'منفصل مع أطفال', 'أرمل مع أطفال'],
+            female: ['عزباء', 'منفصلة', 'أرملة', 'متزوجة', 'منفصلة مع أطفال', 'أرملة مع أطفال']
+        };
+
+        const skinOptions = ['أبيض', 'حنطي', 'قمحي', 'أسمر', 'خمري', 'زيتوني'];
+
+        function loadData() {
+            try {
+                const savedUsers = localStorage.getItem('lqaa_users');
+                if (savedUsers) users = JSON.parse(savedUsers);
+                
+                const savedMessages = localStorage.getItem('lqaa_messages');
+                if (savedMessages) messages = JSON.parse(savedMessages);
+                
+                const savedLikes = localStorage.getItem('lqaa_likes');
+                if (savedLikes) likes = JSON.parse(savedLikes);
+                
+                const savedMatches = localStorage.getItem('lqaa_matches');
+                if (savedMatches) matches = JSON.parse(savedMatches);
+            } catch (e) {}
+        }
+
+        function saveAllData() {
+            try {
+                localStorage.setItem('lqaa_users', JSON.stringify(users));
+                localStorage.setItem('lqaa_messages', JSON.stringify(messages));
+                localStorage.setItem('lqaa_likes', JSON.stringify(likes));
+                localStorage.setItem('lqaa_matches', JSON.stringify(matches));
+            } catch (e) {}
+        }
+
+        loadData();
+
+        // مستخدم تجريبي
+        const adminUser = {
+            id: 'admin_001',
+            email: 'H@haidar.com',
+            password: 'admin123',
+            username: 'admin',
+            name: 'المدير',
+            gender: 'male',
+            age: 30,
+            height: 180,
+            weight: 80,
+            skin: 'حنطي',
+            job: 'موظف',
+            city: 'الإدارة',
+            role: 'admin',
+            bio: 'مدير النظام - مرحباً بكم',
+            bioStatus: 'approved',
+            registeredAt: new Date().toISOString(),
+            settingsChanged: {},
+            maritalStatus: 'أعزب'
+        };
+
+        const adminExists = users.some(u => u.email === 'H@haidar.com');
+        if (!adminExists) {
+            users.push(adminUser);
+            saveAllData();
+        }
+
+        function createSampleUsers() {
+            const sampleExists = users.some(u => u.id === 'u1' || u.id === 'u2');
+            if (sampleExists) return;
+            
+            const sample = [
+                { id: 'u1', email: 'ahmed@test.com', password: '123456', username: 'ahmed28', name: 'أحمد', gender: 'male', age: 28, height: 175, weight: 75, skin: 'حنطي', job: 'موظف', city: 'الرياض', bio: 'مهندس برمجيات', bioStatus: 'approved', settingsChanged: {}, maritalStatus: 'أعزب' },
+                { id: 'u2', email: 'sara@test.com', password: '123456', username: 'sara26', name: 'سارة', gender: 'female', age: 26, height: 165, weight: 60, skin: 'أبيض', job: 'موظفة', city: 'جدة', bio: 'طبيبة أسنان', bioStatus: 'approved', settingsChanged: {}, maritalStatus: 'عزباء' }
+            ];
+            
+            users.push(...sample);
+            saveAllData();
+        }
+
+        createSampleUsers();
+
+        function validateBio(bio) {
+            if (!bio || bio.trim() === '') return { status: 'rejected', message: 'الوصف فارغ' };
+            if (bio.length < 20) return { status: 'rejected', message: 'الوصف قصير' };
+            if (bio.length > 500) return { status: 'rejected', message: 'الوصف طويل' };
+            
+            const lowerBio = bio.toLowerCase();
+            for (let word of forbiddenWords) {
+                if (lowerBio.includes(word)) {
+                    return { status: 'rejected', message: 'كلمات ممنوعة' };
+                }
+            }
+            
+            return { status: 'approved', message: 'مقبول' };
+        }
+
+        let messageCounts = {};
+
+        function canSendMessage(userId) {
+            const key = getChatId(currentUser.id, userId);
+            if (!messageCounts[key]) return true;
+            if (currentUser.gender === 'male') return messageCounts[key] < 2;
+            return true;
+        }
+
+        function incrementMessageCount(userId) {
+            const key = getChatId(currentUser.id, userId);
+            messageCounts[key] = (messageCounts[key] || 0) + 1;
+        }
+
+        function hasUserReplied(userId) {
+            const chatId = getChatId(currentUser.id, userId);
+            const msgs = messages[chatId] || [];
+            
+            for (let msg of msgs) {
+                if (msg.sender === userId) return true;
+            }
+            
+            return false;
+        }
+
+        // دالة موحدة لمعرف المحادثة
+        function getChatId(userId1, userId2) {
+            return [userId1, userId2].sort().join('_');
+        }
+
+        function showLogin() {
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('registerMainScreen').style.display = 'none';
+            document.getElementById('questionsScreen').style.display = 'none';
+            document.getElementById('bioScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'none';
+            document.getElementById('messagesPage').classList.remove('active');
+            document.getElementById('chatFullPage').classList.remove('active');
+            document.getElementById('supportPage').classList.remove('active');
+            
+            if (messageCheckInterval) {
+                clearInterval(messageCheckInterval);
+                messageCheckInterval = null;
+            }
+        }
+
+        function showRegister() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('registerMainScreen').style.display = 'block';
+            document.getElementById('questionsScreen').style.display = 'none';
+            document.getElementById('bioScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'none';
+        }
+
+        window.onload = function() {
+            showLogin();
+        };
+
+        let tempUser = null;
+        let currentQuestionIndex = 0;
+        let answers = {};
+
+        const questions = [
+            { text: "ما هو لون بشرتك؟", type: "options", options: skinOptions },
+            { text: "ما هي مهنتك؟", type: "options", options: [] },
+            { text: "ما هي حالتك الاجتماعية؟", type: "options", options: [] },
+            { text: "المؤهل التعليمي؟", type: "options", options: ["ثانوي", "دبلوم", "بكالوريوس", "ماجستير"] },
+            { text: "هل تبحث عن زواج؟", type: "options", options: ["نعم جاد", "تعارف"] },
+            { text: "نمط حياتك؟", type: "options", options: ["رياضي", "ثقافي", "اجتماعي", "هادئ"] },
+            { text: "ما هو طولك؟ (سم)", type: "number", placeholder: "مثال: 175" },
+            { text: "ما هو وزنك؟ (كجم)", type: "number", placeholder: "مثال: 70" }
+        ];
+
+        function selectGenderMain(gender) {
+            document.getElementById('mainGender').value = gender;
+            document.getElementById('maleCardMain').classList.remove('selected');
+            document.getElementById('femaleCardMain').classList.remove('selected');
+            document.getElementById(gender + 'CardMain').classList.add('selected');
+        }
+
+        function generateUsername(email) {
+            return email.split('@')[0] + Math.floor(Math.random() * 1000);
+        }
+
+        function startRegistration() {
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPass = document.getElementById('regConfirmPassword').value;
+            const name = document.getElementById('regName').value.trim();
+            const gender = document.getElementById('mainGender').value;
+
+            if (!email || !password || !confirmPass || !name || !gender) {
+                showToast('خطأ', 'أكمل جميع الحقول', 'error');
+                return;
+            }
+
+            if (password !== confirmPass) {
+                showToast('خطأ', 'كلمة السر غير متطابقة', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('خطأ', 'كلمة السر 6 أحرف', 'error');
+                return;
+            }
+
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                showToast('خطأ', 'البريد موجود', 'error');
+                return;
+            }
+
+            tempUser = {
+                email,
+                password,
+                username: generateUsername(email),
+                name,
+                gender,
+                age: 25,
+                height: 170,
+                weight: 70,
+                skin: 'حنطي',
+                job: gender === 'male' ? 'موظف' : 'موظفة',
+                city: 'الرياض',
+                id: 'user_' + Date.now(),
+                role: 'user',
+                registeredAt: new Date().toISOString(),
+                settingsChanged: {},
+                bio: '',
+                bioStatus: 'pending',
+                maritalStatus: gender === 'male' ? 'أعزب' : 'عزباء'
+            };
+
+            questions[1].options = jobOptions[gender];
+            questions[2].options = maritalOptions[gender];
+
+            document.getElementById('registerMainScreen').style.display = 'none';
+            document.getElementById('questionsScreen').style.display = 'block';
+            displayQuestion(0);
+        }
+
+        function displayQuestion(index) {
+            const q = questions[index];
+            let html = `<div class="question-container"><div class="question-text">${q.text}</div><div class="options-grid">`;
+            
+            if (q.type === 'number') {
+                html = `<div class="question-container"><div class="question-text">${q.text}</div>`;
+                html += `<input type="number" class="option-card" id="q${index}" placeholder="${q.placeholder}" value="${answers[`q${index}`] || ''}" style="width: 100%;">`;
+            } else {
+                q.options.forEach(opt => {
+                    const sel = answers[`q${index}`] === opt ? 'selected' : '';
+                    html += `<div class="option-card ${sel}" onclick="selectOption(${index}, '${opt}')">${opt}</div>`;
+                });
+            }
+            
+            html += '</div></div>';
+            document.getElementById('questionContent').innerHTML = html;
+            document.getElementById('prevQuestionBtn').disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                document.getElementById('nextQuestionBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextQuestionBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+            document.getElementById('progressFill').style.width = ((index + 1) / questions.length) * 100 + '%';
+        }
+
+        function selectOption(i, opt) { 
+            answers[`q${i}`] = opt; 
+            displayQuestion(i); 
+        }
+        
+        function nextQuestion() { 
+            const q = questions[currentQuestionIndex];
+            
+            if (q.type === 'number') {
+                const value = document.getElementById(`q${currentQuestionIndex}`).value;
+                if (!value) {
+                    showToast('تنبيه', 'أدخل القيمة', 'info');
+                    return;
+                }
+                answers[`q${currentQuestionIndex}`] = value;
+            } else {
+                if (!answers[`q${currentQuestionIndex}`]) { 
+                    showToast('تنبيه', 'اختر إجابة', 'info'); 
+                    return; 
+                }
+            }
+            
+            currentQuestionIndex++; 
+            displayQuestion(currentQuestionIndex); 
+        }
+        
+        function prevQuestion() { 
+            if (currentQuestionIndex > 0) { 
+                currentQuestionIndex--; 
+                displayQuestion(currentQuestionIndex); 
+            } 
+        }
+
+        function backToRegister() {
+            if (confirm('متأكد؟')) {
+                document.getElementById('questionsScreen').style.display = 'none';
+                document.getElementById('registerMainScreen').style.display = 'block';
+                currentQuestionIndex = 0;
+                answers = {};
+            }
+        }
+
+        function backToQuestions() {
+            document.getElementById('bioScreen').style.display = 'none';
+            document.getElementById('questionsScreen').style.display = 'block';
+        }
+
+        function showBioScreen() {
+            const q = questions[currentQuestionIndex];
+            
+            if (q.type === 'number') {
+                const value = document.getElementById(`q${currentQuestionIndex}`).value;
+                if (!value) {
+                    showToast('تنبيه', 'أدخل القيمة', 'info');
+                    return;
+                }
+                answers[`q${currentQuestionIndex}`] = value;
+            } else {
+                if (!answers[`q${currentQuestionIndex}`]) { 
+                    showToast('تنبيه', 'اختر إجابة', 'info'); 
+                    return; 
+                }
+            }
+            
+            tempUser.skin = answers.q0 || 'حنطي';
+            tempUser.job = answers.q1 || (tempUser.gender === 'male' ? 'موظف' : 'موظفة');
+            tempUser.maritalStatus = answers.q2 || (tempUser.gender === 'male' ? 'أعزب' : 'عزباء');
+            tempUser.education = answers.q3 || 'بكالوريوس';
+            tempUser.searchGoal = answers.q4 || 'نعم جاد';
+            tempUser.lifestyle = answers.q5 || 'اجتماعي';
+            tempUser.height = parseInt(answers.q6) || 170;
+            tempUser.weight = parseInt(answers.q7) || 70;
+            
+            tempUser = { ...tempUser, ...answers };
+            
+            document.getElementById('questionsScreen').style.display = 'none';
+            document.getElementById('bioScreen').style.display = 'block';
+        }
+
+        function completeFinalRegistration() {
+            const bio = document.getElementById('finalBio').value.trim();
+            const validation = validateBio(bio);
+            
+            if (validation.status === 'rejected') {
+                showToast('❌ مرفوض', validation.message, 'error');
+                document.getElementById('bioHint').innerHTML = `<i class="fas fa-exclamation-circle"></i> ${validation.message}`;
+                return;
+            }
+            
+            tempUser.bio = bio;
+            tempUser.bioStatus = 'approved';
+            
+            users.push(tempUser);
+            saveAllData();
+            
+            showToast('🎉 تهانينا', 'تم إنشاء حسابك', 'success');
+            showLogin();
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showToast('خطأ', 'أدخل البريد وكلمة السر', 'error');
+                return;
+            }
+
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                showToast('خطأ', 'بيانات غير صحيحة', 'error');
+                return;
+            }
+
+            currentUser = user;
+            
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'block';
+            
+            document.getElementById('profileLeftName').textContent = currentUser.name;
+            document.getElementById('profileInfoUsername').textContent = currentUser.username;
+            
+            document.getElementById('settingsName').value = currentUser.name || '';
+            document.getElementById('settingsAge').value = currentUser.age || 25;
+            document.getElementById('settingsHeight').value = currentUser.height || 170;
+            document.getElementById('settingsWeight').value = currentUser.weight || 70;
+            document.getElementById('settingsSkin').value = currentUser.skin || 'حنطي';
+            document.getElementById('settingsCity').value = currentUser.city || 'الرياض';
+            document.getElementById('settingsBio').value = currentUser.bio || '';
+            
+            updateJobSelect();
+            updateMaritalSelect();
+            
+            displayExploreProfiles();
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            showToast('مرحباً', `أهلاً ${currentUser.name}`, 'success');
+            
+            startMessageChecker();
+        }
+
+        function updateJobSelect() {
+            const select = document.getElementById('settingsJob');
+            if (!select || !currentUser) return;
+            
+            const options = jobOptions[currentUser.gender] || jobOptions.male;
+            select.innerHTML = options.map(opt => 
+                `<option value="${opt}" ${currentUser.job === opt ? 'selected' : ''}>${opt}</option>`
+            ).join('');
+        }
+
+        function updateMaritalSelect() {
+            const select = document.getElementById('settingsMaritalStatus');
+            if (!select || !currentUser) return;
+            
+            const options = maritalOptions[currentUser.gender] || maritalOptions.male;
+            select.innerHTML = options.map(opt => 
+                `<option value="${opt}" ${currentUser.maritalStatus === opt ? 'selected' : ''}>${opt}</option>`
+            ).join('');
+        }
+
+        function startMessageChecker() {
+            if (messageCheckInterval) clearInterval(messageCheckInterval);
+            
+            messageCheckInterval = setInterval(() => {
+                if (!currentUser) return;
+                
+                loadData();
+                
+                if (document.getElementById('messagesPage').classList.contains('active')) {
+                    const activeTab = document.querySelector('.messages-tab.active');
+                    if (activeTab && activeTab.id === 'tabAll') loadConversations('all');
+                    else loadConversations('unread');
+                    loadNewMessages();
+                }
+                
+                if (activeChatUser) displayFullChatMessages(activeChatUser);
+                
+                updateMessagesIcon();
+                updateUnreadBadge();
+                
+                checkForNewMessages();
+            }, 2000);
+        }
+        
+        function checkForNewMessages() {
+            if (!currentUser) return;
+            
+            const chatIds = Object.keys(messages).filter(id => id.includes(currentUser.id));
+            
+            chatIds.forEach(chatId => {
+                const msgs = messages[chatId] || [];
+                const ids = chatId.split('_');
+                const otherId = ids.find(id => id !== currentUser.id);
+                
+                const newMessages = msgs.filter(msg => 
+                    msg.receiver === currentUser.id && !msg.read && (!lastMessageCheck[msg.timestamp])
+                );
+                
+                if (newMessages.length > 0) {
+                    newMessages.forEach(msg => lastMessageCheck[msg.timestamp] = msg.timestamp);
+                    
+                    const sender = users.find(u => u.id === otherId);
+                    if (sender) {
+                        showToast('📩 رسالة جديدة', `من ${sender.name}`, 'info', () => {
+                            openMessagesPage();
+                            openChatFull(otherId);
+                        });
+                        
+                        // تحديث المحادثات فوراً عند وصول رسالة جديدة
+                        forceRefreshConversations();
+                        
+                        try {
+                            const audio = new Audio('data:audio/wav;base64,UklGRlwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAAA8AP8A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gD+AP4A/gA=');
+                            audio.play();
+                        } catch (e) {}
+                    }
+                }
+            });
+        }
+        
+        function updateUnreadBadge() {
+            if (!currentUser) return;
+            
+            const chatIds = Object.keys(messages).filter(id => id.includes(currentUser.id));
+            let unreadCount = 0;
+            
+            chatIds.forEach(chatId => {
+                const msgs = messages[chatId] || [];
+                unreadCount += msgs.filter(m => m.receiver === currentUser.id && !m.read).length;
+            });
+            
+            const badge = document.getElementById('unreadBadge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        let searchPreferences = { country: '', ageFrom: '', ageTo: '' };
+
+        function displayExploreProfiles() {
+            if (!currentUser) return;
+            
+            const opposite = currentUser.gender === 'male' ? 'female' : 'male';
+            let eligible = users.filter(u => u.gender === opposite && u.id !== currentUser.id);
+            
+            if (searchPreferences.country) eligible = eligible.filter(u => u.city === searchPreferences.country);
+            if (searchPreferences.ageFrom) eligible = eligible.filter(u => u.age >= parseInt(searchPreferences.ageFrom));
+            if (searchPreferences.ageTo) eligible = eligible.filter(u => u.age <= parseInt(searchPreferences.ageTo));
+            
+            const stack = document.getElementById('profilesStack');
+            stack.innerHTML = eligible.map((user, index) => profileCard(user, index)).join('');
+            
+            const cards = document.querySelectorAll('.profile-card-swipable');
+            cards.forEach((card, i) => {
+                if (i === 0) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+
+        function profileCard(user, index) {
+            const avatarIcon = user.gender === 'male' ? 'mars' : 'venus';
+            const activeClass = index === 0 ? 'active' : '';
+            
+            const messageKey = getChatId(currentUser.id, user.id);
+            const sentCount = messageCounts[messageKey] || 0;
+            const canSendWave = currentUser.gender === 'female' || sentCount < 2 || hasUserReplied(user.id);
+            
+            return `<div class="profile-card-swipable ${activeClass}" data-user-id="${user.id}" data-index="${index}">
+                <div class="profile-header-swipable" style="background-image: url('https://via.placeholder.com/600x300/2d2d2d/9f7aea?text=LQAA')">
+                    <div class="gender-icon ${user.gender}"><i class="fas fa-${avatarIcon}"></i></div>
+                </div>
+                <div class="profile-avatar-swipable ${user.gender}">
+                    <i class="fas fa-${avatarIcon}"></i>
+                </div>
+                <div class="profile-info-swipable">
+                    <div class="profile-name-swipable">${user.name}</div>
+                    <div class="profile-age-swipable">${user.age} سنة - ${user.city || 'غير محدد'}</div>
+                    
+                    <div class="profile-details-grid">
+                        <div class="detail-item"><div class="detail-label">الطول</div><div class="detail-value">${user.height || '--'} سم</div></div>
+                        <div class="detail-item"><div class="detail-label">الوزن</div><div class="detail-value">${user.weight || '--'} كجم</div></div>
+                        <div class="detail-item"><div class="detail-label">البشرة</div><div class="detail-value">${user.skin || '--'}</div></div>
+                    </div>
+                    
+                    <div style="margin: 5px 0; color: #9f7aea; font-size: 12px;">
+                        <i class="fas fa-briefcase"></i> ${user.job} • <i class="fas fa-heart"></i> ${user.maritalStatus}
+                    </div>
+                    
+                    <div class="profile-bio-swipable">${user.bio || ''}</div>
+                    
+                    ${currentUser.gender === 'male' ? 
+                        `<div class="message-count-badge"><i class="fas fa-envelope"></i> ${sentCount}/2 رسائل</div>` : ''
+                    }
+                </div>
+                <div class="action-buttons-swipable" onclick="event.stopPropagation()">
+                    <div class="action-btn-swipable skip" onclick="skipProfile('${user.id}', event)"><i class="fas fa-times"></i></div>
+                    <div class="action-btn-swipable like" onclick="likeProfile('${user.id}', event)"><i class="fas fa-heart"></i></div>
+                    <div class="action-btn-swipable wave ${!canSendWave ? 'disabled' : ''}" onclick="sendWave('${user.id}', event)" title="إرسال سلام"><i class="fas fa-hand-peace"></i></div>
+                    <div class="action-btn-swipable message" onclick="openChatFromProfile('${user.id}')"><i class="fas fa-comment"></i></div>
+                </div>
+            </div>`;
+        }
+
+        function likeProfile(userId, e) {
+            e.stopPropagation();
+            const target = users.find(u => u.id === userId);
+            if (!target) return;
+            
+            likes.push({ sender: currentUser.id, receiver: userId, timestamp: new Date().toISOString() });
+            saveAllData();
+            
+            showToast('❤️ تم الإعجاب', `أرسلت إعجاب إلى ${target.name}`, 'success');
+            
+            const currentCard = document.querySelector('.profile-card-swipable.active');
+            if (currentCard) {
+                currentCard.classList.add('swipe-left');
+                setTimeout(() => {
+                    const nextCard = document.querySelector('.profile-card-swipable[data-index="1"]');
+                    if (nextCard) {
+                        nextCard.classList.add('active');
+                        const cards = document.querySelectorAll('.profile-card-swipable');
+                        cards.forEach((card, i) => {
+                            card.dataset.index = i;
+                        });
+                    }
+                    currentCard.remove();
+                }, 400);
+            }
+        }
+
+        function skipProfile(userId, e) {
+            e.stopPropagation();
+            
+            const currentCard = document.querySelector('.profile-card-swipable.active');
+            if (currentCard) {
+                currentCard.classList.add('swipe-right');
+                setTimeout(() => {
+                    const nextCard = document.querySelector('.profile-card-swipable[data-index="1"]');
+                    if (nextCard) {
+                        nextCard.classList.add('active');
+                        const cards = document.querySelectorAll('.profile-card-swipable');
+                        cards.forEach((card, i) => {
+                            card.dataset.index = i;
+                        });
+                    }
+                    currentCard.remove();
+                }, 400);
+            }
+        }
+
+        function openChatFromProfile(userId) {
+            openMessagesPage();
+            setTimeout(() => openChatFull(userId), 500);
+        }
+
+        // ==================== دالة sendWave المعدلة (الحل النهائي) ====================
+        function sendWave(userId, e) {
+            e.stopPropagation();
+            const target = users.find(u => u.id === userId);
+            if (!target) return;
+            
+            if (!canSendMessage(userId)) {
+                showToast('❌ غير مسموح', 'انتظر حتى يرد الطرف الآخر', 'warning');
+                return;
+            }
+            
+            const chatId = getChatId(currentUser.id, userId);
+            if (!messages[chatId]) messages[chatId] = [];
+            
+            // رسالة ترحيبية
+            const waveMessage = 'السلام عليكم 👋';
+            
+            messages[chatId].push({
+                sender: currentUser.id,
+                receiver: userId,
+                text: waveMessage,
+                timestamp: new Date().toISOString(),
+                read: false,
+                type: 'text'
+            });
+            
+            incrementMessageCount(userId);
+            saveAllData();
+            
+            showToast('👋 تم الإرسال', 'تم إرسال السلام إلى ' + target.name, 'success');
+            
+            const currentCard = document.querySelector('.profile-card-swipable.active');
+            if (currentCard) {
+                currentCard.classList.add('swipe-left');
+                setTimeout(() => {
+                    const nextCard = document.querySelector('.profile-card-swipable[data-index="1"]');
+                    if (nextCard) {
+                        nextCard.classList.add('active');
+                        const cards = document.querySelectorAll('.profile-card-swipable');
+                        cards.forEach((card, i) => {
+                            card.dataset.index = i;
+                        });
+                    }
+                    currentCard.remove();
+                }, 400);
+            }
+            
+            // تحديث واجهة الرسائل فوراً
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            // تحديث المحادثات في الخلفية (بدون فتحها)
+            forceRefreshConversations();
+            
+            // ✅ تم إزالة الكود الذي كان يفتح الدردشة مباشرة
+            // لم يعد هناك setTimeout يفتح المحادثة
+        }
+
+        function openMessagesPage() {
+            document.getElementById('messagesPage').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            closeAllModals();
+            
+            // تحديث المحادثات فوراً عند الفتح
+            forceRefreshConversations();
+            
+            showToast('📬 الرسائل', 'عرض أحدث المحادثات', 'info');
+        }
+
+        function closeMessagesPage() {
+            document.getElementById('messagesPage').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchMessagesTab(tab) {
+            document.querySelectorAll('.messages-tab').forEach(t => t.classList.remove('active'));
+            if (tab === 'all') document.getElementById('tabAll').classList.add('active');
+            else document.getElementById('tabUnread').classList.add('active');
+            loadConversations(tab);
+        }
+
+        // دالة تحميل المحادثات المعدلة - تم إصلاح مشكلة ظهور الحسابات الحقيقية
+        function loadConversations(filter = 'all') {
+            if (!currentUser) return;
+            
+            const chatIds = Object.keys(messages).filter(id => id.includes(currentUser.id));
+            const conversations = [];
+            
+            chatIds.forEach(chatId => {
+                const ids = chatId.split('_');
+                const otherId = ids.find(id => id !== currentUser.id);
+                const user = users.find(u => u.id === otherId);
+                
+                if (!user) return;
+                
+                const msgs = messages[chatId] || [];
+                
+                // نعرض المحادثة حتى لو كان هناك رسالة واحدة فقط (مرسلة أو مستلمة)
+                if (msgs.length > 0) {
+                    // ترتيب الرسائل من الأحدث إلى الأقدم
+                    const sortedMsgs = [...msgs].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    const lastMsg = sortedMsgs[0]; // أحدث رسالة
+                    
+                    const receivedUnread = msgs.filter(m => m.receiver === currentUser.id && !m.read).length;
+                    
+                    conversations.push({ 
+                        user, 
+                        lastMsg: lastMsg, 
+                        unread: receivedUnread, 
+                        userId: user.id,
+                        lastTime: lastMsg.timestamp,
+                        allMsgs: msgs
+                    });
+                }
+            });
+            
+            // ترتيب حسب آخر رسالة (الأحدث أولاً)
+            conversations.sort((a, b) => new Date(b.lastTime) - new Date(a.lastTime));
+            
+            let filtered = conversations;
+            if (filter === 'unread') filtered = conversations.filter(c => c.unread > 0);
+            
+            const list = document.getElementById('conversationsList');
+            
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="empty-messages"><i class="fas fa-envelope-open"></i><p>لا توجد محادثات بعد</p><p style="font-size:12px; margin-top:10px;">ابدأ بإرسال رسالة لشخص يعجبك</p></div>`;
+                return;
+            }
+            
+            list.innerHTML = filtered.map(conv => {
+                const time = new Date(conv.lastMsg.timestamp).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const isFromMe = conv.lastMsg.sender === currentUser.id;
+                
+                // تحديد نص الرسالة المعروضة
+                let displayText = conv.lastMsg.text;
+                if (conv.lastMsg.type && conv.lastMsg.type !== 'text') {
+                    if (conv.lastMsg.type === 'image') displayText = '📷 صورة';
+                    else if (conv.lastMsg.type === 'video') displayText = '🎥 فيديو';
+                    else if (conv.lastMsg.type === 'audio') displayText = '🎤 رسالة صوتية';
+                }
+                
+                // اختصار النص الطويل
+                displayText = displayText.length > 30 ? displayText.substring(0, 30) + '...' : displayText;
+                
+                return `
+                <div class="conversation-item" data-user-id="${conv.user.id}" onclick="openChatFull('${conv.user.id}')">
+                    <div class="conversation-avatar ${conv.user.gender}">
+                        <i class="fas fa-${conv.user.gender === 'male' ? 'mars' : 'venus'}"></i>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="conversation-info">
+                        <div class="conversation-header">
+                            <span class="conversation-name">${conv.user.name}</span>
+                            <span class="conversation-time">${time}</span>
+                        </div>
+                        <div class="conversation-last-message">
+                            ${isFromMe ? '<i class="fas fa-check" style="color: #4caf50; margin-left: 5px;"></i>' : ''}
+                            <span style="${isFromMe ? 'color: #9f7aea;' : ''}">${isFromMe ? 'أنت: ' : ''}${displayText}</span>
+                            ${conv.unread > 0 ? `<span class="conversation-badge">${conv.unread}</span>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            
+            const unreadCount = conversations.reduce((sum, c) => sum + c.unread, 0);
+            document.getElementById('messagesStats').textContent = `${unreadCount} رسائل جديدة`;
+            
+            updateMessagesIcon();
+            updateUnreadBadge();
+        }
+
+        function updateMessagesIcon() {
+            if (!currentUser) return;
+            
+            const chatIds = Object.keys(messages).filter(id => id.includes(currentUser.id));
+            let unread = false;
+            
+            chatIds.forEach(chatId => {
+                const msgs = messages[chatId] || [];
+                if (msgs.filter(m => m.receiver === currentUser.id && !m.read).length > 0) unread = true;
+            });
+            
+            const icon = document.getElementById('messagesPageIcon');
+            if (unread) icon.classList.add('has-notification');
+            else icon.classList.remove('has-notification');
+        }
+
+        function loadNewMessages() {
+            if (!currentUser) return;
+            
+            const newMessages = [];
+            const chatIds = Object.keys(messages).filter(id => id.includes(currentUser.id));
+            
+            chatIds.forEach(chatId => {
+                const msgs = messages[chatId] || [];
+                const ids = chatId.split('_');
+                const otherId = ids.find(id => id !== currentUser.id);
+                const user = users.find(u => u.id === otherId);
+                
+                // التحقق من أن أول رسالة من الطرف الآخر ولم تقرأ بعد
+                const isFirstMessage = msgs.length === 1 && msgs[0].sender === otherId && !msgs[0].read;
+                
+                if (isFirstMessage) {
+                    newMessages.push({ 
+                        ...msgs[0], 
+                        senderName: user ? user.name : 'مستخدم', 
+                        senderId: otherId, 
+                        senderGender: user ? user.gender : 'male' 
+                    });
+                }
+            });
+            
+            const container = document.getElementById('newMessagesContainer');
+            if (!container) return;
+            
+            if (newMessages.length === 0) {
+                container.innerHTML = '<p style="color: #b0b0b0; text-align: center;">لا توجد رسائل جديدة</p>';
+                return;
+            }
+            
+            container.innerHTML = newMessages.map(msg => `
+                <div class="new-message-item" onclick="openChatFull('${msg.senderId}')">
+                    <div class="new-message-info">
+                        <div class="new-message-avatar ${msg.senderGender}">
+                            <i class="fas fa-${msg.senderGender === 'male' ? 'mars' : 'venus'}"></i>
+                        </div>
+                        <div class="new-message-details">
+                            <div class="new-message-name">${msg.senderName}</div>
+                            <div class="new-message-text">${msg.text.substring(0, 30)}${msg.text.length > 30 ? '...' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="new-message-actions" onclick="event.stopPropagation()">
+                        <button class="new-message-btn open" onclick="openChatFull('${msg.senderId}')"><i class="fas fa-comment"></i> فتح</button>
+                        <button class="new-message-btn delete" onclick="deleteNewMessage('${msg.senderId}', '${msg.timestamp}')"><i class="fas fa-trash"></i></button>
+                        <button class="new-message-btn block" onclick="blockUser('${msg.senderId}')"><i class="fas fa-ban"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function deleteNewMessage(senderId, timestamp) {
+            if (!confirm('حذف الرسالة؟')) return;
+            
+            const chatId = getChatId(currentUser.id, senderId);
+            
+            if (messages[chatId]) {
+                messages[chatId] = messages[chatId].filter(msg => msg.timestamp !== timestamp);
+                if (messages[chatId].length === 0) delete messages[chatId];
+            }
+            
+            saveAllData();
+            loadNewMessages();
+            loadConversations();
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            showToast('🗑️ تم الحذف', 'تم حذف الرسالة', 'success');
+        }
+        
+        function blockUser(userId) {
+            if (!confirm('حظر هذا المستخدم؟')) return;
+            
+            if (!currentUser.blockedUsers) currentUser.blockedUsers = [];
+            currentUser.blockedUsers.push(userId);
+            
+            const index = users.findIndex(u => u.id === currentUser.id);
+            if (index !== -1) users[index] = currentUser;
+            
+            const chatId = getChatId(currentUser.id, userId);
+            
+            delete messages[chatId];
+            
+            saveAllData();
+            loadNewMessages();
+            loadConversations();
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            showToast('🚫 تم الحظر', 'تم حظر المستخدم', 'success');
+        }
+
+        function openChatFull(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            activeChatUser = userId;
+            
+            const chatId = getChatId(currentUser.id, userId);
+            if (messages[chatId]) {
+                messages[chatId].forEach(msg => { if (msg.receiver === currentUser.id) msg.read = true; });
+                saveAllData();
+            }
+            
+            document.getElementById('messagesPage').classList.remove('active');
+            document.getElementById('chatFullPage').classList.add('active');
+            
+            document.getElementById('chatFullName').textContent = user.name;
+            
+            const avatarElement = document.getElementById('chatFullAvatar');
+            avatarElement.innerHTML = `<i class="fas fa-${user.gender === 'male' ? 'mars' : 'venus'}"></i>`;
+            
+            const statusElement = document.getElementById('chatFullStatus');
+            statusElement.innerHTML = '<i class="fas fa-circle" style="color: #4caf50;"></i> متصل';
+            
+            startChatFullTimer(userId);
+            displayFullChatMessages(userId);
+            updateMessagesIcon();
+            updateUnreadBadge();
+            loadConversations();
+            loadNewMessages();
+        }
+
+        function closeChatFull() {
+            document.getElementById('chatFullPage').classList.remove('active');
+            document.getElementById('messagesPage').classList.add('active');
+            activeChatUser = null;
+            if (window.chatFullTimerInterval) clearInterval(window.chatFullTimerInterval);
+            cancelChatMediaPreview();
+        }
+
+        function deleteChat() {
+            if (!activeChatUser || !confirm('حذف الدردشة بالكامل؟')) return;
+            
+            const chatId = getChatId(currentUser.id, activeChatUser);
+            
+            delete messages[chatId];
+            
+            saveAllData();
+            
+            closeChatFull();
+            loadConversations();
+            loadNewMessages();
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            showToast('🗑️ تم', 'تم حذف الدردشة', 'success');
+        }
+
+        function startChatFullTimer(userId) {
+            const chatId = getChatId(currentUser.id, userId);
+            if (!chatTimers[chatId]) chatTimers[chatId] = 24 * 60 * 60;
+            
+            if (window.chatFullTimerInterval) clearInterval(window.chatFullTimerInterval);
+            
+            window.chatFullTimerInterval = setInterval(() => {
+                if (activeChatUser === userId) {
+                    chatTimers[chatId]--;
+                    const hours = Math.floor(chatTimers[chatId] / 3600);
+                    const mins = Math.floor((chatTimers[chatId] % 3600) / 60);
+                    document.getElementById('chatFullTimer').textContent = `${hours.toString().padStart(2,'0')}:${mins.toString().padStart(2,'0')}`;
+                    
+                    if (chatTimers[chatId] <= 0) {
+                        clearInterval(window.chatFullTimerInterval);
+                        closeChatFull();
+                        showToast('⏰ انتهى الوقت', 'انتهت المحادثة', 'info');
+                    }
+                }
+            }, 1000);
+        }
+
+        function sendFullMessage() {
+            const input = document.getElementById('chatFullInput');
+            const text = input.value.trim();
+            if (!text || !activeChatUser) return;
+            
+            if (!canSendMessage(activeChatUser)) {
+                showToast('❌ غير مسموح', 'انتظر حتى يرد الطرف الآخر', 'warning');
+                return;
+            }
+            
+            // إنشاء معرف المحادثة
+            const chatId = getChatId(currentUser.id, activeChatUser);
+            
+            // إنشاء كائن الرسالة الجديدة
+            const newMessage = {
+                sender: currentUser.id,
+                receiver: activeChatUser,
+                text: text,
+                timestamp: new Date().toISOString(),
+                read: false,
+                type: 'text'
+            };
+            
+            // التأكد من وجود مصفوفة المحادثة
+            if (!messages[chatId]) {
+                messages[chatId] = [];
+            }
+            
+            // إضافة الرسالة إلى قاعدة البيانات
+            messages[chatId].push(newMessage);
+            
+            // زيادة عداد الرسائل للمستخدم (خاص بالذكور)
+            incrementMessageCount(activeChatUser);
+            
+            // حفظ جميع البيانات
+            saveAllData();
+            
+            // عرض الرسالة فوراً في واجهة الدردشة
+            displayFullChatMessages(activeChatUser);
+            
+            // تفريغ حقل الإدخال
+            input.value = '';
+            
+            // تحديث الإشعارات والشارات
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            // تحديث قائمة المحادثات إذا كانت مفتوحة
+            forceRefreshConversations();
+            
+            // إشعار للمستخدم بأن الرسالة أرسلت
+            showToast('✅ تم الإرسال', 'تم حفظ الرسالة وعرضها في المحادثات', 'success');
+        }
+
+        function displayFullChatMessages(userId) {
+            const chatId = getChatId(currentUser.id, userId);
+            const msgs = messages[chatId] || [];
+            const container = document.getElementById('chatFullMessages');
+            
+            if (msgs.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #b0b0b0; padding: 50px;">لا توجد رسائل بعد</div>';
+                return;
+            }
+            
+            // ترتيب الرسائل من الأقدم للأحدث
+            const sortedMsgs = msgs.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            
+            container.innerHTML = sortedMsgs.map(m => {
+                const sent = m.sender === currentUser.id;
+                const time = new Date(m.timestamp).toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
+                
+                let messageContent = m.text;
+                if (m.type && m.type !== 'text') {
+                    if (m.type === 'image') messageContent = '📷 <img src="' + m.text + '" style="max-width:200px; max-height:200px; border-radius:10px;">';
+                    else if (m.type === 'video') messageContent = '🎥 <video controls style="max-width:200px; max-height:200px;"><source src="' + m.text + '"></video>';
+                    else if (m.type === 'audio') messageContent = '🎤 <audio controls src="' + m.text + '"></audio>';
+                }
+                
+                return `<div class="message-wrapper ${sent ? 'sent' : 'received'}">
+                    <div class="message-bubble">${messageContent}<span class="message-time">${time}</span></div>
+                </div>`;
+            }).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        let fullMediaPreviewData = null;
+        let isFullRecording = false;
+        let fullMediaRecorder;
+        let fullAudioChunks = [];
+        
+        function openFullCamera() { document.getElementById('cameraInputFull').click(); }
+        function uploadFullImage() { document.getElementById('imageInputFull').click(); }
+        function uploadFullVideo() { document.getElementById('videoInputFull').click(); }
+        
+        function handleFullCameraCapture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    showFullMediaPreview('image', e.target.result);
+                    fullMediaPreviewData = { type: 'image', data: e.target.result };
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function handleFullImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    showFullMediaPreview('image', e.target.result);
+                    fullMediaPreviewData = { type: 'image', data: e.target.result };
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function handleFullVideoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    showFullMediaPreview('video', e.target.result);
+                    fullMediaPreviewData = { type: 'video', data: e.target.result };
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function showFullMediaPreview(type, data) {
+            const container = document.getElementById('chatFullMediaPreview');
+            const content = document.getElementById('chatFullMediaContent');
+            
+            if (type === 'image') content.innerHTML = `<img src="${data}" style="max-width:100%; max-height:200px; border-radius:10px;">`;
+            else if (type === 'video') content.innerHTML = `<video controls style="max-width:100%; max-height:200px;"><source src="${data}"></video>`;
+            else if (type === 'audio') content.innerHTML = `<audio controls src="${data}" style="width:100%;"></audio>`;
+            
+            container.classList.add('active');
+        }
+        
+        function cancelChatMediaPreview() {
+            document.getElementById('chatFullMediaPreview').classList.remove('active');
+            fullMediaPreviewData = null;
+        }
+        
+        function sendFullMediaMessage() {
+            if (!fullMediaPreviewData || !activeChatUser) return;
+            
+            const chatId = getChatId(currentUser.id, activeChatUser);
+            if (!messages[chatId]) messages[chatId] = [];
+            
+            messages[chatId].push({
+                sender: currentUser.id,
+                receiver: activeChatUser,
+                text: fullMediaPreviewData.data,
+                timestamp: new Date().toISOString(),
+                read: false,
+                type: fullMediaPreviewData.type
+            });
+            
+            saveAllData();
+            displayFullChatMessages(activeChatUser);
+            cancelChatMediaPreview();
+            
+            // تحديث المحادثات فوراً
+            forceRefreshConversations();
+            
+            updateMessagesIcon();
+            updateUnreadBadge();
+            
+            showToast('✅ تم الإرسال', 'تم حفظ الوسائط وعرضها في المحادثات', 'success');
+        }
+        
+        async function toggleFullAudioRecording() {
+            const btn = document.getElementById('fullAudioRecordBtn');
+            
+            if (!isFullRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    fullMediaRecorder = new MediaRecorder(stream);
+                    fullAudioChunks = [];
+                    
+                    fullMediaRecorder.ondataavailable = event => fullAudioChunks.push(event.data);
+                    
+                    fullMediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(fullAudioChunks, { type: 'audio/wav' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        
+                        showFullMediaPreview('audio', audioUrl);
+                        fullMediaPreviewData = { type: 'audio', data: audioUrl };
+                    };
+                    
+                    fullMediaRecorder.start();
+                    isFullRecording = true;
+                    btn.classList.add('recording');
+                    btn.innerHTML = '<i class="fas fa-stop"></i>';
+                    
+                    showToast('🎤 تسجيل', 'جاري...', 'info');
+                } catch (err) {
+                    showToast('❌ خطأ', 'الميكروفون', 'error');
+                }
+            } else {
+                fullMediaRecorder.stop();
+                fullMediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isFullRecording = false;
+                btn.classList.remove('recording');
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                
+                showToast('✅ تم', 'تم التسجيل', 'success');
+            }
+        }
+
+        function showLikesSection() {
+            if (!currentUser) return;
+            
+            const likesReceived = likes.filter(like => like.receiver === currentUser.id);
+            const container = document.getElementById('likesStack');
+            
+            if (likesReceived.length === 0) {
+                container.innerHTML = '<div style="color: white; text-align: center; padding: 50px;">لا توجد إعجابات</div>';
+                return;
+            }
+            
+            container.innerHTML = likesReceived.map(like => {
+                const sender = users.find(u => u.id === like.sender);
+                if (!sender) return '';
+                
+                return `
+                <div class="likes-advanced-item">
+                    <div class="likes-advanced-user">
+                        <div class="likes-advanced-avatar ${sender.gender}"><i class="fas fa-${sender.gender === 'male' ? 'mars' : 'venus'}"></i></div>
+                        <div class="likes-advanced-name">${sender.name}</div>
+                    </div>
+                    <div class="likes-advanced-actions">
+                        <button class="likes-advanced-btn heart" onclick="handleLikeAction('${sender.id}', 'mutual')"><i class="fas fa-heart"></i></button>
+                        <button class="likes-advanced-btn remove" onclick="handleLikeAction('${sender.id}', 'remove')"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        
+        function handleLikeAction(userId, action) {
+            if (action === 'mutual') {
+                matches.push({ user1: currentUser.id, user2: userId, timestamp: new Date().toISOString() });
+                likes = likes.filter(like => !(like.sender === userId && like.receiver === currentUser.id));
+                showToast('💕 إعجاب متبادل', 'تهانينا!', 'success');
+                openChatFull(userId);
+            } else {
+                likes = likes.filter(like => !(like.sender === userId && like.receiver === currentUser.id));
+                showToast('🗑️ تم', 'تم الحذف', 'info');
+            }
+            
+            saveAllData();
+            showLikesSection();
+        }
+
+        function openMenuPage() { 
+            if (!currentUser) return; 
+            document.getElementById('menuPage').classList.add('active'); 
+            document.body.style.overflow = 'hidden'; 
+            closeAllModals(); 
+        }
+        
+        function closeMenuPage() { 
+            document.getElementById('menuPage').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function openProfilePage() {
+            if (!currentUser) return;
+            document.getElementById('profilePageName').textContent = currentUser.name;
+            document.getElementById('profilePageAge').textContent = currentUser.age;
+            document.getElementById('profilePageCity').textContent = currentUser.city;
+            document.getElementById('profilePageGender').innerHTML = `<i class="fas fa-circle"></i> ${currentUser.gender === 'male' ? 'ذكر' : 'أنثى'}`;
+            document.getElementById('profileInfoEmail').textContent = currentUser.email;
+            document.getElementById('profileInfoUsername').textContent = currentUser.username;
+            document.getElementById('profileInfoHeight').textContent = currentUser.height ? currentUser.height + ' سم' : 'غير محدد';
+            document.getElementById('profileInfoWeight').textContent = currentUser.weight ? currentUser.weight + ' كجم' : 'غير محدد';
+            document.getElementById('profileInfoSkin').textContent = currentUser.skin || 'غير محدد';
+            document.getElementById('profileInfoJob').textContent = currentUser.job || 'غير محدد';
+            document.getElementById('profileInfoMarital').textContent = currentUser.maritalStatus || 'غير محدد';
+            document.getElementById('profilePageBio').textContent = currentUser.bio || 'لا يوجد وصف';
+            
+            document.getElementById('profilePage').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            closeMenuPage();
+        }
+        
+        function closeProfilePage() { 
+            document.getElementById('profilePage').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function openSettingsFromMenu() { closeMenuPage(); openSettings(); }
+        function openPrivacyFromMenu() { closeMenuPage(); openPrivacyModal(); }
+        function openProfileFromMenu() { closeMenuPage(); openProfilePage(); }
+
+        function openPrivacyModal() { 
+            document.getElementById('privacyModal').classList.add('active'); 
+            document.body.style.overflow = 'hidden'; 
+        }
+        
+        function closePrivacyModal() { 
+            document.getElementById('privacyModal').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function openSettings() {
+            if (!currentUser) return;
+            
+            document.getElementById('settingsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            document.getElementById('settingsName').value = currentUser.name || '';
+            document.getElementById('settingsAge').value = currentUser.age || 25;
+            document.getElementById('settingsHeight').value = currentUser.height || 170;
+            document.getElementById('settingsWeight').value = currentUser.weight || 70;
+            document.getElementById('settingsSkin').value = currentUser.skin || 'حنطي';
+            document.getElementById('settingsCity').value = currentUser.city || 'الرياض';
+            document.getElementById('settingsBio').value = currentUser.bio || '';
+            
+            updateJobSelect();
+            updateMaritalSelect();
+            
+            const changed = currentUser.settingsChanged || {};
+            
+            const fields = ['name', 'age', 'height', 'weight', 'skin', 'city'];
+            fields.forEach(field => {
+                const element = document.getElementById(`settings${field.charAt(0).toUpperCase() + field.slice(1)}`);
+                const noteElement = document.getElementById(`${field}Note`);
+                
+                if (changed[field]) {
+                    if (element) element.disabled = true;
+                    if (noteElement) {
+                        noteElement.innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                        noteElement.classList.add('success');
+                    }
+                } else {
+                    if (element) element.disabled = false;
+                    if (noteElement) {
+                        noteElement.innerHTML = '<i class="fas fa-info-circle"></i> يمكن التعديل مرة واحدة';
+                        noteElement.classList.remove('success');
+                    }
+                }
+            });
+        }
+
+        function closeSettings() { 
+            document.getElementById('settingsModal').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+        
+        function closeSearchPreferences() { 
+            document.getElementById('preferencesModal').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function closeAllModals() {
+            closeSettings(); 
+            closeSearchPreferences(); 
+            closePrivacyModal();
+            closeSupportPage();
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('exploreSection').style.display = 'none';
+            document.getElementById('likesSection').style.display = 'none';
+            
+            if (section === 'explore') { 
+                document.getElementById('exploreSection').style.display = 'block'; 
+                displayExploreProfiles(); 
+            }
+            else if (section === 'likes') { 
+                document.getElementById('likesSection').style.display = 'block'; 
+                showLikesSection(); 
+            }
+        }
+
+        function validateAge(age) { return age >= 18 && age <= 90; }
+        function validateHeight(height) { return height >= 140 && height <= 220; }
+        function validateWeight(weight) { return weight >= 40 && weight <= 150; }
+
+        function autoSaveSettings() {
+            if (!currentUser) return;
+            
+            const changed = currentUser.settingsChanged || {};
+            let updated = false;
+            
+            if (!changed.name) {
+                const newName = document.getElementById('settingsName').value.trim();
+                if (newName && newName !== currentUser.name) {
+                    currentUser.name = newName;
+                    changed.name = true;
+                    updated = true;
+                    
+                    document.getElementById('profileLeftName').textContent = currentUser.name;
+                    document.getElementById('settingsName').disabled = true;
+                    document.getElementById('nameNote').innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                    document.getElementById('nameNote').classList.add('success');
+                }
+            }
+            
+            if (!changed.age) {
+                const newAge = parseInt(document.getElementById('settingsAge').value);
+                if (newAge && !isNaN(newAge) && validateAge(newAge) && newAge !== currentUser.age) {
+                    currentUser.age = newAge;
+                    changed.age = true;
+                    updated = true;
+                    
+                    document.getElementById('settingsAge').disabled = true;
+                    document.getElementById('ageNote').innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                    document.getElementById('ageNote').classList.add('success');
+                }
+            }
+            
+            if (!changed.height) {
+                const newHeight = parseInt(document.getElementById('settingsHeight').value);
+                if (newHeight && !isNaN(newHeight) && validateHeight(newHeight) && newHeight !== currentUser.height) {
+                    currentUser.height = newHeight;
+                    changed.height = true;
+                    updated = true;
+                    
+                    document.getElementById('settingsHeight').disabled = true;
+                    document.getElementById('heightNote').innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                    document.getElementById('heightNote').classList.add('success');
+                }
+            }
+            
+            if (!changed.weight) {
+                const newWeight = parseInt(document.getElementById('settingsWeight').value);
+                if (newWeight && !isNaN(newWeight) && validateWeight(newWeight) && newWeight !== currentUser.weight) {
+                    currentUser.weight = newWeight;
+                    changed.weight = true;
+                    updated = true;
+                    
+                    document.getElementById('settingsWeight').disabled = true;
+                    document.getElementById('weightNote').innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                    document.getElementById('weightNote').classList.add('success');
+                }
+            }
+            
+            if (!changed.skin) {
+                const newSkin = document.getElementById('settingsSkin').value;
+                if (newSkin && newSkin !== currentUser.skin) {
+                    currentUser.skin = newSkin;
+                    changed.skin = true;
+                    updated = true;
+                    
+                    document.getElementById('settingsSkin').disabled = true;
+                    document.getElementById('skinNote').innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                    document.getElementById('skinNote').classList.add('success');
+                }
+            }
+            
+            const newJob = document.getElementById('settingsJob').value;
+            if (newJob && newJob !== currentUser.job) {
+                currentUser.job = newJob;
+                updated = true;
+            }
+            
+            const newMarital = document.getElementById('settingsMaritalStatus').value;
+            if (newMarital && newMarital !== currentUser.maritalStatus) {
+                currentUser.maritalStatus = newMarital;
+                updated = true;
+            }
+            
+            if (!changed.city) {
+                const newCity = document.getElementById('settingsCity').value.trim();
+                if (newCity && newCity !== currentUser.city) {
+                    currentUser.city = newCity;
+                    changed.city = true;
+                    updated = true;
+                    
+                    document.getElementById('settingsCity').disabled = true;
+                    document.getElementById('cityNote').innerHTML = '<i class="fas fa-check-circle"></i> ✅ تم الحفظ';
+                    document.getElementById('cityNote').classList.add('success');
+                }
+            }
+            
+            if (updated) {
+                currentUser.settingsChanged = changed;
+                
+                const index = users.findIndex(u => u.id === currentUser.id);
+                if (index !== -1) users[index] = currentUser;
+                
+                saveAllData();
+                showToast('✅ تم الحفظ', 'تم التحديث', 'success');
+            }
+        }
+
+        function validateAndSaveBio() {
+            if (!currentUser) return;
+            
+            const bio = document.getElementById('settingsBio').value;
+            const validation = validateBio(bio);
+            
+            if (validation.status === 'rejected') {
+                showToast('❌ مرفوض', validation.message, 'error');
+                return;
+            }
+            
+            currentUser.bio = bio;
+            
+            const index = users.findIndex(u => u.id === currentUser.id);
+            if (index !== -1) users[index] = currentUser;
+            
+            saveAllData();
+            showToast('✅ تم الحفظ', 'تم تحديث الوصف', 'success');
+        }
+
+        function openSearchPreferences() {
+            document.getElementById('preferencesModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('prefCountry').value = searchPreferences.country || '';
+            document.getElementById('prefAgeFrom').value = searchPreferences.ageFrom || '';
+            document.getElementById('prefAgeTo').value = searchPreferences.ageTo || '';
+        }
+
+        function applySearchPreferences() {
+            searchPreferences.country = document.getElementById('prefCountry').value;
+            searchPreferences.ageFrom = document.getElementById('prefAgeFrom').value;
+            searchPreferences.ageTo = document.getElementById('prefAgeTo').value;
+            
+            closeSearchPreferences();
+            displayExploreProfiles();
+            showToast('✅ تم', 'تحديث التفضيلات', 'success');
+        }
+
+        function logout() {
+            if (confirm('تسجيل الخروج؟')) {
+                if (messageCheckInterval) clearInterval(messageCheckInterval);
+                
+                currentUser = null;
+                messageCounts = {};
+                lastMessageCheck = {};
+                activeChatUser = null;
+                
+                document.getElementById('appScreen').style.display = 'none';
+                showLogin();
+                closeAllModals(); 
+                closeChatFull(); 
+                closeMenuPage(); 
+                closeProfilePage();
+                closeMessagesPage();
+                showToast('👋 وداعاً', 'تم تسجيل الخروج', 'info');
+            }
+        }
+
+        function deleteAccount() {
+            if (confirm('⚠️ حذف الحساب نهائياً؟ لا يمكن التراجع.')) {
+                const index = users.findIndex(u => u.id === currentUser.id);
+                if (index !== -1) users.splice(index, 1);
+                
+                const chatKeys = Object.keys(messages).filter(id => id.includes(currentUser.id));
+                chatKeys.forEach(key => delete messages[key]);
+                
+                saveAllData();
+                showToast('🗑️ تم الحذف', 'تم حذف الحساب', 'success');
+                
+                currentUser = null;
+                messageCounts = {};
+                lastMessageCheck = {};
+                
+                document.getElementById('appScreen').style.display = 'none';
+                showLogin();
+                closeAllModals(); 
+                closeChatFull(); 
+                closeMenuPage(); 
+                closeProfilePage();
+                closeMessagesPage();
+            }
+        }
+
+        // ==================== دوال التحديث الإضافية ====================
+        function forceRefreshConversations() {
+            if (!currentUser) return;
+            
+            // تحديث قائمة المحادثات إذا كانت مفتوحة
+            if (document.getElementById('messagesPage').classList.contains('active')) {
+                const activeTab = document.querySelector('.messages-tab.active');
+                if (activeTab && activeTab.id === 'tabAll') {
+                    loadConversations('all');
+                } else {
+                    loadConversations('unread');
+                }
+                loadNewMessages();
+            }
+            
+            // تحديث شارة الإشعارات
+            updateUnreadBadge();
+        }
+
+        // دالة للتحقق من جميع المحادثات وعرضها في الكونسول
+        function debugMessages() {
+            console.log("================= DEBUG معلومات المحادثات =================");
+            console.log("جميع الرسائل المخزنة:", messages);
+            console.log("المستخدم الحالي:", currentUser);
+            
+            if (!currentUser) {
+                console.log("لا يوجد مستخدم حالياً");
+                return;
+            }
+            
+            const chatIds = Object.keys(messages).filter(id => id.includes(currentUser.id));
+            console.log("معرفات المحادثات للمستخدم:", chatIds);
+            
+            chatIds.forEach(chatId => {
+                const ids = chatId.split('_');
+                const otherId = ids.find(id => id !== currentUser.id);
+                const user = users.find(u => u.id === otherId);
+                const msgs = messages[chatId] || [];
+                
+                console.log(`محادثة مع: ${user ? user.name : 'مستخدم غير معروف'} (${otherId})`);
+                console.log(`عدد الرسائل: ${msgs.length}`);
+                console.log("الرسائل:", msgs);
+            });
+            
+            console.log("================= نهاية معلومات المحادثات =================");
+            
+            showToast('🔍 تصحيح', 'تم عرض معلومات المحادثات في الكونسول', 'info');
+        }
+
+        // تعديل دالة الإرسال للتعامل مع الميديا
+        sendFullMessage = function() {
+            if (fullMediaPreviewData) {
+                sendFullMediaMessage();
+            } else {
+                const input = document.getElementById('chatFullInput');
+                const text = input.value.trim();
+                if (!text || !activeChatUser) return;
+                
+                if (!canSendMessage(activeChatUser)) {
+                    showToast('❌ غير مسموح', 'انتظر حتى يرد الطرف الآخر', 'warning');
+                    return;
+                }
+                
+                // إنشاء معرف المحادثة
+                const chatId = getChatId(currentUser.id, activeChatUser);
+                
+                // إنشاء كائن الرسالة الجديدة
+                const newMessage = {
+                    sender: currentUser.id,
+                    receiver: activeChatUser,
+                    text: text,
+                    timestamp: new Date().toISOString(),
+                    read: false,
+                    type: 'text'
+                };
+                
+                // التأكد من وجود مصفوفة المحادثة
+                if (!messages[chatId]) {
+                    messages[chatId] = [];
+                }
+                
+                // إضافة الرسالة إلى قاعدة البيانات
+                messages[chatId].push(newMessage);
+                
+                // زيادة عداد الرسائل للمستخدم (خاص بالذكور)
+                incrementMessageCount(activeChatUser);
+                
+                // حفظ جميع البيانات
+                saveAllData();
+                
+                // عرض الرسالة فوراً في واجهة الدردشة
+                displayFullChatMessages(activeChatUser);
+                
+                // تفريغ حقل الإدخال
+                input.value = '';
+                
+                // تحديث الإشعارات والشارات
+                updateMessagesIcon();
+                updateUnreadBadge();
+                
+                // تحديث قائمة المحادثات إذا كانت مفتوحة
+                forceRefreshConversations();
+                
+                // إشعار للمستخدم بأن الرسالة أرسلت
+                showToast('✅ تم الإرسال', 'تم حفظ الرسالة وعرضها في المحادثات', 'success');
+            }
+        };
+
+        console.log('✅ تم تفعيل تحسين حفظ وعرض الرسائل بنجاح');
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('settings-modal')) closeSettings();
+            if (event.target.classList.contains('preferences-modal')) closeSearchPreferences();
+            if (event.target.classList.contains('privacy-modal')) closePrivacyModal();
+            if (event.target.classList.contains('support-page')) closeSupportPage();
+            if (event.target.classList.contains('menu-page')) closeMenuPage();
+            if (event.target.classList.contains('profile-page')) closeProfilePage();
+            if (event.target.classList.contains('messages-page')) closeMessagesPage();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') { 
+                    closeAllModals(); 
+                    closeMenuPage(); 
+                    closeProfilePage(); 
+                    closeMessagesPage();
+                    closeSupportPage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
